@@ -32,7 +32,7 @@ function BootSplash() {
       <div className="boot-card">
         <img src="./brand/pawcircle_logo.png" alt="" className="boot-logo" />
         <div className="boot-title">PawCircle</div>
-        <div className="boot-sub">On-device rescue intelligence · Built by Scarttish</div>
+        <div className="boot-sub">Built by Scarttish for Malaysian shelters</div>
         <div className="boot-track"><div className="boot-fill" /></div>
       </div>
     </div>
@@ -54,8 +54,8 @@ export default function App() {
       <div key={"bar-" + navKey} className="route-bar" aria-hidden="true" />
       <div className="demobar">
         <div className="wrap">
-          <span>Demo · simulated payments (Stripe test mode) · all 3 models run on-device at $0 inference</span>
-          <Link to="/method">How it works <span className="arr">→</span></Link>
+          <span>Simulated demo in Stripe test mode. All three models run locally in your browser.</span>
+          <Link to="/method">Read the methodology</Link>
         </div>
       </div>
       <Nav />

@@ -1,61 +1,89 @@
 import { Link, useLocation } from "react-router-dom";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-function NavIcon({ name }: { name: string }) {
-  const p = { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
-  switch (name) {
-    case "home":
-      return <svg {...p}><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>;
-    case "pets":
-      return <svg {...p}><circle cx="12" cy="15" r="4" /><circle cx="7" cy="9.5" r="1.6" /><circle cx="12" cy="7.5" r="1.6" /><circle cx="17" cy="9.5" r="1.6" /></svg>;
-    case "studio":
-      return <svg {...p}><path d="M12 3l2.4 5.2L20 10.5l-5.6 2.3L12 18l-2.4-5.2L4 10.5l5.6-2.3L12 3z" /></svg>;
-    case "sponsors":
-      return <svg {...p}><path d="M12 21s-7-4.4-9-8.8C1.5 8.8 4 5.5 7.4 5.5c2 0 3.5 1.1 4.6 2.6 1.1-1.5 2.6-2.6 4.6-2.6 3.4 0 5.9 3.3 4.4 6.7-2 4.4-9 8.8-9 8.8z" /></svg>;
-    case "trust":
-      return <svg {...p}><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>;
-    case "economics":
-      return <svg {...p}><path d="M4 19h16" /><path d="M7 15v-4" /><path d="M12 15V7" /><path d="M17 15v-6" /></svg>;
-    default:
-      return <svg {...p}><path d="M4 6h16" /><path d="M4 12h10" /><path d="M4 18h14" /></svg>;
-  }
-}
+export const PRIMARY_NAV = [
+  { to: "/", label: "Home" },
+  { to: "/pets", label: "Pets" },
+  { to: "/studio", label: "Rescue studio" },
+  { to: "/sponsors", label: "Sponsors" },
+];
 
-export const NAV = [
-  { to: "/", label: "Home", icon: "home" },
-  { to: "/pets", label: "Pets", icon: "pets" },
-  { to: "/studio", label: "Rescue studio", icon: "studio" },
-  { to: "/sponsors", label: "Sponsors", icon: "sponsors" },
-  { to: "/trust", label: "Trust", icon: "trust" },
-  { to: "/economics", label: "Economics", icon: "economics" },
-  { to: "/method", label: "Method", icon: "method" },
+export const ABOUT_NAV = [
+  { to: "/trust", label: "Bot defense", desc: "How we verify real human shares" },
+  { to: "/economics", label: "Economics", desc: "Cost model and shelter backtest" },
+  { to: "/method", label: "Methodology", desc: "Three on-device models and validation" },
 ];
 
 export function Nav() {
   const loc = useLocation();
   const [open, setOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const dropRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => setOpen(false), [loc.pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setAboutOpen(false);
+  }, [loc.pathname]);
+
+  useEffect(() => {
+    const onDoc = (e: MouseEvent) => {
+      if (dropRef.current && !dropRef.current.contains(e.target as Node)) {
+        setAboutOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDoc);
+    return () => document.removeEventListener("mousedown", onDoc);
+  }, []);
+
+  const aboutActive = ABOUT_NAV.some((a) => loc.pathname.startsWith(a.to));
 
   return (
     <header className="nav">
       <div className="wrap nav-in">
         <Link to="/" className="brand">
-          <img src="./brand/pawcircle_logo.png" alt="PawCircle emblem" className="brand-logo" />
+          <img src="./brand/pawcircle_logo.png" alt="PawCircle" className="brand-logo" />
           <span className="brand-word">PawCircle</span>
         </Link>
-        <nav className={"links" + (open ? " open" : "")} aria-label="Main navigation">
-          {NAV.map((n) => {
+
+        <nav className={"nav-links" + (open ? " open" : "")} aria-label="Main navigation">
+          {PRIMARY_NAV.map((n) => {
             const active = loc.pathname === n.to || (n.to !== "/" && loc.pathname.startsWith(n.to));
             return (
-              <Link key={n.to} to={n.to} className={"nav-btn" + (active ? " on" : "")}>
-                <span className="nav-ic"><NavIcon name={n.icon} /></span>
-                <span>{n.label}</span>
+              <Link key={n.to} to={n.to} className={"nav-link" + (active ? " on" : "")}>
+                {n.label}
               </Link>
             );
           })}
+
+          <div ref={dropRef} className="nav-drop">
+            <button
+              type="button"
+              className={"nav-link nav-drop-btn" + (aboutActive || aboutOpen ? " on" : "")}
+              onClick={() => setAboutOpen((v) => !v)}
+              aria-expanded={aboutOpen}
+            >
+              <span>About</span>
+              <svg className={"chev" + (aboutOpen ? " rot" : "")} width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            {aboutOpen && (
+              <div className="nav-menu" role="menu">
+                {ABOUT_NAV.map((item) => (
+                  <Link key={item.to} to={item.to} className="nav-menu-item" role="menuitem">
+                    <b>{item.label}</b>
+                    <span>{item.desc}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
-        <button className="burger" aria-label="menu" onClick={() => setOpen(!open)}>☰</button>
+
+        <div className="nav-right">
+          <Link to="/pets" className="nav-cta">Sponsor a pet</Link>
+          <button className="burger" aria-label="menu" onClick={() => setOpen(!open)}>☰</button>
+        </div>
       </div>
     </header>
   );
@@ -67,18 +95,23 @@ export function Footer() {
       <div className="wrap foot-in">
         <div>
           <div className="brand" style={{ marginBottom: 10 }}>
-            <img src="./brand/pawcircle_logo.png" alt="PawCircle emblem" className="brand-logo sm" />
+            <img src="./brand/pawcircle_logo.png" alt="PawCircle" className="brand-logo sm" />
             <span className="brand-word">PawCircle</span>
           </div>
-          <p className="muted small">An entry for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my - AI Fur Good</a> research hackathon. Built by Scarttish.</p>
+          <p className="muted small">Created by Scarttish for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my AI Fur Good</a> research hackathon.</p>
+          <div className="foot-links">
+            <Link to="/trust">Bot defense</Link>
+            <Link to="/economics">Economics</Link>
+            <Link to="/method">Methodology</Link>
+          </div>
         </div>
         <div className="foot-col">
-          <b>Simulated</b>
-          <p className="muted small">Payments use Stripe test mode / mock flows. Sponsors, pets, shelters and donors are fictional. No real money moves. Models run entirely in your browser.</p>
+          <b>Simulated demo</b>
+          <p className="muted small">Payments use Stripe test mode and mock transfers. Sponsors, pets, shelters and donors shown here are fictional. All three models run locally in your browser.</p>
         </div>
         <div className="foot-col">
-          <b>Data & licences</b>
-          <p className="muted small">Trained on PetFinder.my Adoption Prediction & Pawpularity starter data (competition use only). Showcase portraits are custom editorial demo visuals. Code MIT.</p>
+          <b>Data and licences</b>
+          <p className="muted small">Models trained on PetFinder.my Adoption Prediction and Pawpularity starter datasets for competition use. Demo portraits are custom editorial visuals. Code released under MIT.</p>
         </div>
       </div>
     </footer>
