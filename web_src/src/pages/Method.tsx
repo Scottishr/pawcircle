@@ -41,7 +41,7 @@ export default function Method() {
         <div className="card">
           <h3>Urgency (long-stay risk)</h3>
           <dl className="spec-list">
-            <div><dt>Target</dt><dd>5-class AdoptionSpeed from 14,993 labelled 2019 profiles; outputs P(stay ≥ 3 months), P(unadopted at 100 days), and expected care-days.</dd></div>
+            <div><dt>Target</dt><dd>5-class AdoptionSpeed from 14,993 labelled 2019 profiles; outputs P(long stay: class 3+4, i.e. 31+ days or unadopted at day 100), P(unadopted at 100 days), and expected care-days.</dd></div>
             <div><dt>Validation</dt><dd>StratifiedGroupKFold(5) grouped by RescuerID so no rescuer appears in both train and validation, matching the zero-overlap test split.</dd></div>
             <div><dt>Features</dt><dd>71 browser-reproducible features: listing fields, description lexicon, and 19 canvas image statistics (Google Vision used only in an ablation).</dd></div>
             <div><dt>Model</dt><dd>LightGBM exported to ~660 KB of JSON trees; max |Δ| vs Python on 300 sampled rows is 0.002.</dd></div>
@@ -60,7 +60,7 @@ export default function Method() {
         <div className="card">
           <h3>Engagement verifier (bot filter)</h3>
           <dl className="spec-list">
-            <div><dt>Signals</dt><dd>22 behavioural features: dwell, click/mouse entropy, inter-click variance, scroll depth, automation flags, and device/IP reuse.</dd></div>
+            <div><dt>Signals</dt><dd>22 behavioural features: dwell, click/mouse entropy, inter-click variance, scroll depth, automation flags, and session-fingerprint reuse (IP checks would need a server).</dd></div>
             <div><dt>Training data</dt><dd>Synthetic generator (60% humans, 40% bots including 35% stealth bots) with 3% label noise, 5-fold CV.</dd></div>
             <div><dt>Defense stack</dt><dd>Cheap deterministic rules (honeypot, dwell &lt; 3 s, webdriver, rate limits) run in front of the ~128 KB LightGBM JSON model.</dd></div>
           </dl>
@@ -71,7 +71,7 @@ export default function Method() {
           <dl className="spec-list">
             <div><dt>Monte Carlo</dt><dd>20,000 draws per scenario across conversion, log-normal gift size, share rate, and bot block rate with RM 0.50 match / RM 150 cap.</dd></div>
             <div><dt>Backtest</dt><dd>RM 50,000 sponsor budget evaluated across all 14,993 historical pets using out-of-fold risk rankings vs heuristic and random order.</dd></div>
-            <div><dt>Costs</dt><dd>Static GitHub Pages hosting + on-device inference ($0). Payment fee modelled at Stripe Malaysia 3% + RM 1.00 per domestic card.</dd></div>
+            <div><dt>Costs</dt><dd>On-device inference has no per-call cost. The demo runs on GitHub Pages (terms do not allow an online business); a live version uses Cloudflare Pages + Workers Paid (US$5/month minimum) + R2. Budget RM 90 / 220 / 600 per month at 1,000 visitors (low / base / high), plus admin. Payment fee: Stripe Malaysia 3% + RM 1.00 per card; Connect adds RM 6 per active connected account + 0.25% + RM 1.50 per payout. Base conversion of 4.2% is 2.6x the 1.6% M+R anchor, so treat the base case as optimistic.</dd></div>
           </dl>
         </div>
       </div>

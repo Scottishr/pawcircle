@@ -11,7 +11,7 @@ const LABELS: [string, string][] = [
   ["dwell_s", "dwell time (s)"], ["n_clicks", "clicks"], ["n_mouse", "mouse events"], ["n_keys", "key presses"], ["scroll_depth", "scroll depth"],
   ["actions_per_min", "actions / min"], ["pages_per_session", "pages / session"], ["time_since_first_s", "since first visit (s)"], ["honeypot", "honeypot filled"],
   ["headless_ua", "headless UA"], ["webdriver", "webdriver"], ["ua_old", "old browser"], ["referrer_missing", "no referrer"], ["is_mobile", "mobile"],
-  ["ip_reuse", "IP reuse"], ["fp_reuse", "device fingerprint reuse"], ["interclick_cv", "inter-click variance"], ["mouse_entropy", "mouse entropy"],
+  ["ip_reuse", "repeat-session reuse"], ["fp_reuse", "device fingerprint reuse"], ["interclick_cv", "inter-click variance"], ["mouse_entropy", "mouse entropy"],
   ["session_len_s", "session length (s)"], ["js_ok", "JS ok"]];
 
 export default function Trust() {
@@ -85,7 +85,7 @@ export default function Trust() {
             <li><b>Honeypot</b><span>A hidden field humans never see; any value flags an autofill bot.</span></li>
             <li><b>Dwell time</b><span>Under 3 seconds on a pet page is not a real read.</span></li>
             <li><b>Automation fingerprint</b><span>Headless browser or webdriver flag set.</span></li>
-            <li><b>Fingerprint and IP reuse</b><span>Many actions from the same device hash or IP in a short window.</span></li>
+            <li><b>Session fingerprint reuse</b><span>Many actions from the same device hash in a short window. Real IP checks need a server; the demo cannot see IPs.</span></li>
             <li><b>Rate limit</b><span>Max 3 verified actions per minute per pet; match cap RM 150 per pet.</span></li>
             <li><b>Behaviour model</b><span>LightGBM on dwell, mouse and keyboard rhythm, inter-click variance, entropy, and scroll depth.</span></li>
           </ul>

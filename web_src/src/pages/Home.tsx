@@ -228,7 +228,7 @@ export default function Home() {
           <div className="hero-proof anim-in anim-d1">
             <div className="proof-card">
               <b>92%</b>
-              <span>backtest budget reaches long-stay pets</span>
+              <span>of backtest-funded pets are long-stay (31+ days)</span>
             </div>
             <div className="proof-card">
               <b>14,993</b>
@@ -328,7 +328,7 @@ export default function Home() {
           <div className="closing-band">
             <div className="closing-copy">
               <h2>Every model runs inside your browser, so shelter money stays with the pets.</h2>
-              <p>Zero server inference cost, transparent Stripe fee receipts, and behavioral bot protection before any sponsor ringgit is unlocked.</p>
+              <p>On-device models keep inference free, every Stripe fee is shown on the receipt, and behavioural checks run before any sponsor ringgit is unlocked. A live version needs a small paid stack: about RM 220 a month at 1,000 visitors.</p>
             </div>
             <div className="closing-links">
               <Link to="/studio" className="closing-link">Try the photo coach</Link>

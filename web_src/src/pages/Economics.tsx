@@ -36,8 +36,8 @@ export default function Economics() {
   });
 
   const ue = {
-    net_mean_rm_per_1000_users: pick(e, "unit_economics.net_mean_rm_per_1000_users", 1411),
-    net_mean_usd_per_1000_users: pick(e, "unit_economics.net_mean_usd_per_1000_users", 316),
+    net_p50_rm_per_1000: pick(e, "unit_economics.net_p50_rm_per_1000_users", 1278),
+    net_p50_usd_per_1000: pick(e, "unit_economics.net_p50_rm_per_1000_users", 1278) / FX,
   };
 
   const bb = {
@@ -66,6 +66,9 @@ export default function Economics() {
   const [gift, setGift] = useState(25);
   const [share, setShare] = useState(6);
   const [botBlock, setBotBlock] = useState(60);
+  const [hosting, setHosting] = useState(220);
+  const [admin, setAdmin] = useState(200);
+  const [revPerVisitor, setRevPerVisitor] = useState(0.02);
 
   const calc = useMemo(() => {
     const donors = (visitors * conv) / 100;
@@ -74,10 +77,12 @@ export default function Economics() {
     const netGifts = Math.max(0, gross - fee);
     const matches = (visitors * share) / 100 * (1 - (0.35 * botBlock) / 100) * 0.5;
     const net = netGifts + matches;
-    const costUsd = visitors * 0.002;
-    const be = gift > 0 ? Math.max(1, Math.ceil((visitors * 0.002 * FX) / gift)) : 1;
-    return { donors, gross, fee, netGifts, matches, net, costUsd, beDonations: be };
-  }, [visitors, conv, gift, share, botBlock]);
+    const revenue = visitors * revPerVisitor;
+    const opex = hosting + admin;
+    const pnl = revenue - opex;
+    const beVisitors = revPerVisitor > 0 ? Math.ceil(opex / revPerVisitor) : 0;
+    return { donors, gross, fee, netGifts, matches, net, revenue, opex, pnl, beVisitors, costShare: net > 0 ? opex / net : 0 };
+  }, [visitors, conv, gift, share, botBlock, hosting, admin, revPerVisitor]);
 
   const bars = [
     { n: "model ranking",    v: bb.model.long_stay_share_funded,     c: "teal",  d: bb.model.care_days },
@@ -93,24 +98,24 @@ export default function Economics() {
     >
       <div className="cols3 kpi-row">
         <div className="stat kpi-ink">
-          <div className="stat-v">$0</div>
-          <div className="stat-l">inference and hosting / 1,000 users</div>
-          <div className="stat-h">static site, on-device models</div>
+          <div className="stat-v">RM {hosting}</div>
+          <div className="stat-l">monthly hosting budget at 1,000 visitors (base)</div>
+          <div className="stat-h">RM 90 low / RM 600 high, domain, email and monitoring included</div>
         </div>
         <div className="stat coral">
-          <div className="stat-v">{rm(ue.net_mean_rm_per_1000_users)}</div>
-          <div className="stat-l">mean net raised / 1,000 visitors</div>
-          <div className="stat-h">≈ ${ue.net_mean_usd_per_1000_users.toFixed(0)} at RM {FX}/USD (base)</div>
+          <div className="stat-v">{rm(ue.net_p50_rm_per_1000)}</div>
+          <div className="stat-l">median net raised / 1,000 visitors (base)</div>
+          <div className="stat-h">≈ ${ue.net_p50_usd_per_1000.toFixed(0)} at RM {FX}/USD; base assumes 4.2% conversion vs 1.6% M+R anchor</div>
         </div>
         <div className="stat kpi-ink">
-          <div className="stat-v">1</div>
-          <div className="stat-l">RM 25 gift covers API option</div>
-          <div className="stat-h">API alternative: ~$2 / 1,000 photos</div>
+          <div className="stat-v">{Math.round(calc.costShare * 100)}%</div>
+          <div className="stat-l">operating cost as share of funds raised</div>
+          <div className="stat-h">RM {rm(calc.opex)} cost vs {rm(calc.net)} raised at {visitors.toLocaleString()} visitors; break-even ≈ {calc.beVisitors.toLocaleString()} visitors/month</div>
         </div>
       </div>
 
       <div className="card sec-tight">
-        <h3>Monte Carlo: net funds per 1,000 visitors (RM, 20,000 draws)</h3>
+        <h3>Monte Carlo: net funds per 1,000 visitors (RM, 20,000 draws, assumption-based)</h3>
         <div className="table-wrap">
           <table className="tbl">
             <thead>
@@ -131,7 +136,7 @@ export default function Economics() {
             </tbody>
           </table>
         </div>
-        <p className="small muted">Assumptions: visit-to-gift conversion 0.8–1.6% (conservative), 1.2–3.5% (base), 2–5% (optimistic); log-normal gift RM 10–60; share rate 2–18%; sponsor match RM 0.50 per verified share (cap RM 150 per pet); Stripe Malaysia fee 3% + RM 1.00 per donation. Anchor: M+R Benchmarks 2026 (1.6% nonprofit visitor conversion).</p>
+        <p className="small muted">Assumptions: visit-to-gift conversion 0.8–1.6% (conservative), 1.2–3.5% (base), 2–5% (optimistic); log-normal gift RM 10–60; share rate 2–18%; sponsor match RM 0.50 per verified share (cap RM 150 per pet); Stripe Malaysia fee 3% + RM 1.00 per donation. Anchor: M+R Benchmarks 2026 (1.6% nonprofit visitor conversion). Our base case averages 4.2% conversion, 2.6x that anchor, so the base row is optimistic until a pilot measures it. RM 0.50 per share assumes 25–100 impressions per share at a Malaysian Facebook CPM of RM 5–20 (RM 0.05–0.20 at 10 impressions).</p>
       </div>
 
       <div className="cols2 sec-tight">
@@ -143,6 +148,9 @@ export default function Economics() {
             <label className="fld">Median gift (RM)<input className="in" type="number" min={1} value={gift} onChange={(ev) => setGift(Math.max(1, Number(ev.target.value) || 1))} /></label>
             <label className="fld">Share rate (%)<input className="in" type="number" step="0.5" min={0} value={share} onChange={(ev) => setShare(Math.max(0, Number(ev.target.value) || 0))} /></label>
             <label className="fld">Bots blocked (%)<input className="in" type="number" min={0} max={100} value={botBlock} onChange={(ev) => setBotBlock(Math.min(100, Math.max(0, Number(ev.target.value) || 0)))} /></label>
+            <label className="fld">Monthly hosting budget (RM)<input className="in" type="number" min={0} value={hosting} onChange={(ev) => setHosting(Math.max(0, Number(ev.target.value) || 0))} /></label>
+            <label className="fld">Admin and payout fees (RM)<input className="in" type="number" min={0} value={admin} onChange={(ev) => setAdmin(Math.max(0, Number(ev.target.value) || 0))} /></label>
+            <label className="fld">Platform revenue per visitor (RM)<input className="in" type="number" step="0.005" min={0} value={revPerVisitor} onChange={(ev) => setRevPerVisitor(Math.max(0, Number(ev.target.value) || 0))} /></label>
           </div>
           <div className="receipt">
             <div><span>Donations</span><b>{calc.donors.toFixed(1)}</b></div>
@@ -151,18 +159,19 @@ export default function Economics() {
             <div><span>Sponsor matches</span><b>+ {rm(calc.matches)}</b></div>
             <div className="tot"><span>Net raised</span><b>{rm(calc.net)}</b></div>
           </div>
-          <div className="kv"><span>PawCircle cost (hosting + inference)</span><b>RM 0</b></div>
-          <div className="kv"><span>API-alternative cost</span><b>${calc.costUsd.toFixed(2)} / {rm(calc.costUsd * FX)}</b></div>
+          <div className="kv"><span>Platform revenue (portrait fee + sponsor take)</span><b>{rm(calc.revenue)}</b></div>
+          <div className="kv"><span>Monthly operating cost (hosting + admin)</span><b>− {rm(calc.opex)}</b></div>
+          <div className="kv"><span>Monthly platform P&amp;L</span><b className={calc.pnl < 0 ? "neg" : ""}>{calc.pnl < 0 ? "− " : ""}{rm(Math.abs(calc.pnl))}</b></div>
           <p className="small muted">
-            Break-even for the API option: {calc.beDonations} {calc.beDonations === 1 ? "donation" : "donations"} of RM {gift}. At $0 inference, PawCircle breaks even on the very first donation.
+            Break-even needs platform revenue of RM {rm(calc.opex)} a month. At RM {revPerVisitor.toFixed(3)} per visitor (default: 1% buy a RM 15 portrait at a 10% take plus a 20% sponsor take), that is about <b>{calc.beVisitors.toLocaleString()}</b> visitors a month. A 50% portrait take lowers it to about 5,000. The demo itself costs nothing beyond the public GitHub Pages site, whose terms do not allow running an online business.
           </p>
         </div>
 
         <div className="card">
           <h3>Sponsor-budget backtest (14,993 historical pets)</h3>
           <p className="small muted">
-            Give a sponsor RM {bb.budget_rm.toLocaleString()} and fund pets in each ordering until the budget runs out (RM {bb.daily_cost_rm}/pet/day of care).
-            The urgency model directs funding to pets that wait longest: {bb.model.pets_funded} pets funded, <b>{pct(bb.model.long_stay_share_funded)}</b> long-stay (3+ months), versus {pct(bb.heuristic.long_stay_share_funded)} for a simple heuristic and {pct(bb.random.long_stay_share_funded)} for random order.
+            Give a sponsor RM {bb.budget_rm.toLocaleString()} and fund pets in each ordering until the budget runs out (RM {bb.daily_cost_rm}/pet/day, a basic-care rate; SPCA Selangor quotes RM 250/month per cat).
+            The urgency model directs funding to pets that wait longest: {bb.model.pets_funded} pets funded, <b>{pct(bb.model.long_stay_share_funded)}</b> long-stay (classes 3+4: 31+ days or not adopted by day 100), versus {pct(bb.heuristic.long_stay_share_funded)} for a simple heuristic and {pct(bb.random.long_stay_share_funded)} for random order.
           </p>
           {bars.map((b) => (
             <div key={b.n} className="hb">
@@ -174,9 +183,9 @@ export default function Economics() {
             </div>
           ))}
           <div className="kv"><span>Pets funded (model order)</span><b>{bb.model.pets_funded}</b></div>
-          <div className="kv"><span>Long-stay share funded (3+ months)</span><b>{pct(bb.model.long_stay_share_funded)}</b></div>
+          <div className="kv"><span>Long-stay share funded (classes 3+4)</span><b>{pct(bb.model.long_stay_share_funded)}</b></div>
           <div className="kv"><span>Top-10% risk precision (long-stay)</span><b>{pct(precTop10)}</b></div>
-          <p className="tiny muted">Uses out-of-fold predictions and class-midpoint wait times (class 4 modelled as 150 days). Measures ranking value, not causal impact.</p>
+          <p className="tiny muted">Uses out-of-fold predictions and class-midpoint wait times (class 4 modelled as 150 days). At RM 6/day the RM 50,000 funds 64 pets for 130 days each, about 4.3 months of care, not a lifetime. Measures ranking value, not causal impact.</p>
         </div>
       </div>
 
@@ -187,7 +196,7 @@ export default function Economics() {
           <div><Chip tone="coral">Sponsor brand</Chip><p className="small">Matches RM 0.50 behind each verified share, capped at RM 150 per pet and a hard sponsor budget.</p></div>
           <div><Chip tone="sun">Shelter / rescuer</Chip><p className="small">Receives net donations plus matched funds. Collector portrait: RM 15 with 10% shared to PetFinder.my.</p></div>
         </div>
-        <p className="tiny muted">Two deployment options: (A) static site with on-device models at $0 inference/hosting; (B) hosted vision API at ~$2 per 1,000 photo calls, breaking even after one RM 25 donation.</p>
+        <p className="tiny muted">Production costs: the demo is static on GitHub Pages (terms do not allow an online business). A live version needs Cloudflare Pages + Workers Paid (US$5/month minimum) + R2, budget RM 90 / 220 / 600 per month at 1,000 visitors (low / base / high), plus admin and payout fees. Stripe Malaysia is 3% + RM 1.00 per card; Connect adds RM 6.00 per active connected account + 0.25% + RM 1.50 per payout; FPX via Billplz is RM 1.25. SST (8% on taxable digital services above RM 500,000 turnover) and corporate tax (24%, or 15% and 17% SME bands) apply to the platform's own revenue, not to donations. A hosted vision API at ~$2 per 1,000 photo calls would replace free on-device inference.</p>
       </div>
     </Page>
   );

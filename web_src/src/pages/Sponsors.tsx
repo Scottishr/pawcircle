@@ -115,7 +115,7 @@ export default function Sponsors() {
         </div>
         <div className="card">
           <h3>Live bot-raid defense shield</h3>
-          <p className="small muted">Each session is scored on-device by LightGBM (22 behavioural features) plus deterministic rules (honeypot, dwell under 3 s, webdriver, rate limit). Real humans unlock RM 0.50; bots get zero.</p>
+          <p className="small muted">Each session is scored on-device by LightGBM (22 behavioural features) plus deterministic rules (honeypot, dwell under 3 s, webdriver, rate limit). Real humans unlock RM 0.50; scripted bots score low. The ledger is localStorage and can be edited, so production needs server-side verification.</p>
           <div className="row">
             <button className="btn coral" onClick={botRaid} disabled={busy}>{busy ? "Defending 40 sessions…" : "Launch bot raid (40 sessions)"}</button>
             <button className="btn ghost" onClick={() => { settleMatches(); setTick((t) => t + 1); }}>Settle matched funds</button>
