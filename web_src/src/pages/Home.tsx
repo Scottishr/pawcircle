@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Stat, rm } from "../components/ui";
+import { Stat, Chip, rm } from "../components/ui";
 import { useStats, pick } from "../lib/stats";
 import { DEMO_PETS } from "../data/pets";
 import { ensureDemoPet } from "../lib/scoring";
@@ -36,9 +36,9 @@ export default function Home() {
       const trust = evaluateTrust(tracker.now(), model, { verifiedActionsLastMinute: 0 });
       addVerifiedAction(pet.id, pet.name, trust.verified, "Daily spotlight verified cheer");
       if (trust.verified) {
-        setCheerMsg({ text: "VERIFIED · +RM 0.50 SPONSOR MATCH LOGGED", ok: true });
+        setCheerMsg({ text: "+RM 0.50 sponsor match unlocked", ok: true });
       } else {
-        setCheerMsg({ text: "BLOCKED · " + (trust.reasons[0] || "session flagged"), ok: false });
+        setCheerMsg({ text: "Blocked by bot filter · " + (trust.reasons[0] || "session flagged"), ok: false });
       }
     } finally {
       setBusy(false);
@@ -47,72 +47,59 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero-spread">
-        <div className="wrap">
-          <div className="hero-top anim-in">
-            <h1>
-              Sponsor the wait.
-              <span>Verify the love.</span>
-            </h1>
-            <div className="hero-meta">
-              <p className="lead">Three on-device AI models identify which Malaysian shelter pets will wait longest, coach rescuers on better photos, and turn verified shares into sponsor funding at $0 inference cost.</p>
-              <div className="row">
-                <Link to="/pets" className="btn coral">Meet waiting pets →</Link>
-                <Link to="/studio" className="btn ghost">Score a listing</Link>
-                <Link to="/sponsors" className="btn ghost">Bot-raid shield</Link>
-              </div>
-              <div className="tiny muted">PETFINDER.MY · AI FUR GOOD · BUILT BY SCARTTISH · STRIPE TEST MODE</div>
-            </div>
+      <section className="hero-open wrap">
+        <div className="hero-head anim-in">
+          <h1>Sponsor the wait.<br /><span>Verify the love.</span></h1>
+          <p className="lead">Three on-device AI models spot which Malaysian shelter pets will wait longest, coach rescuers on better photos, and turn verified shares into real sponsor funding — at $0 inference cost.</p>
+          <div className="row">
+            <Link to="/pets" className="btn coral">Meet waiting pets <span className="arr">→</span></Link>
+            <Link to="/studio" className="btn ghost">Score a listing</Link>
+            <Link to="/sponsors" className="btn ghost">Watch bot raid</Link>
           </div>
-
-          <div className="hero-dossier anim-in anim-d1">
-            <div className="dossier-main">
-              <figure className="dossier-frame" style={{ margin: 0 }}>
-                <img src="./pets/cat_fold_1.jpg" alt="Demo shelter cat" />
-                <figcaption className="dossier-cap">
-                  <span>FIG 01 · PAWSCORE PHOTO APPEAL</span>
-                  <b>78 / 100</b>
-                </figcaption>
-              </figure>
-              <figure className="dossier-frame" style={{ margin: 0 }}>
-                <img src="./pets/dog_mix_2.jpg" alt="Demo shelter dog" />
-                <figcaption className="dossier-cap">
-                  <span>FIG 02 · LONG-STAY RISK (≥90D)</span>
-                  <b className="hi">64% · GOAL RM 240</b>
-                </figcaption>
-              </figure>
-            </div>
-
-            <div className="dossier-spot">
-              <div>
-                <div className="spot-head">
-                  <span>DAILY WAIT-LIST SPOTLIGHT</span>
-                  <span>{String(idx + 1).padStart(2, "0")} / {String(SPOTLIGHT.length).padStart(2, "0")}</span>
-                </div>
-                <div className="spot-mini" style={{ marginTop: 14 }}>
-                  <img src={pet.img} alt={pet.name} />
-                  <div>
-                    <h3 style={{ margin: "0 0 4px" }}>{pet.name}</h3>
-                    <div className="tiny muted">{pet.shelter}</div>
-                    <div className="tiny" style={{ marginTop: 4, color: "var(--forest)", fontWeight: 700 }}>{rm(matched)} MATCHED SO FAR</div>
-                  </div>
-                </div>
-                <p className="small muted" style={{ marginTop: 12 }}>{pet.story}</p>
-                {cheerMsg && <div className={"spot-status" + (cheerMsg.ok ? "" : " bad")}>{cheerMsg.text}</div>}
-              </div>
-              <div style={{ display: "grid", gap: 8 }}>
-                <button className="btn coral" onClick={sendCheer} disabled={busy}>
-                  {busy ? "Scoring session…" : "Send verified cheer (+RM 0.50)"}
-                </button>
-                <div className="row" style={{ justifyContent: "space-between" }}>
-                  <Link to={"/pet/" + pet.id} className="small" style={{ fontWeight: 700 }}>Sponsor {pet.name}'s meals →</Link>
-                  <button className="btn ghost sm" onClick={() => { setCheerMsg(null); setIdx((i) => (i + 1) % SPOTLIGHT.length); }}>Next pet →</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="tiny muted" style={{ marginTop: 10 }}>Photos: Oxford-IIIT Pet (CC BY-SA 4.0). Profiles, sponsors and payments shown are simulated.</div>
         </div>
+
+        <div className="gallery-stage anim-in anim-d1">
+          <figure className="stage-photo">
+            <img src="./pets/cat_fold_1.jpg" alt="Demo shelter cat" />
+            <figcaption className="stage-cap">
+              <span>PawScore photo appeal · on-device CNN</span>
+              <b>78 / 100</b>
+            </figcaption>
+          </figure>
+          <figure className="stage-photo">
+            <img src="./pets/dog_mix_2.jpg" alt="Demo shelter dog" />
+            <figcaption className="stage-cap">
+              <span>Long-stay risk (90+ days) · care goal RM 240</span>
+              <b className="hi">64% risk</b>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="spot-band anim-in anim-d2">
+          <div className="spot-avatar">
+            <img src={pet.img} alt={pet.name} />
+          </div>
+          <div>
+            <div className="row" style={{ marginBottom: 6 }}>
+              <Chip tone="coral">Daily spotlight · {idx + 1} of {SPOTLIGHT.length}</Chip>
+              <Chip tone="teal">{rm(matched)} matched</Chip>
+              <span className="tiny">{pet.shelter}</span>
+            </div>
+            <h3 style={{ marginBottom: 4 }}>Cheer for {pet.name} — unlock a RM 0.50 sponsor match</h3>
+            <p className="small muted" style={{ margin: 0 }}>{pet.story}</p>
+            {cheerMsg && <div className={"spot-status" + (cheerMsg.ok ? "" : " bad")}>{cheerMsg.text}</div>}
+          </div>
+          <div className="spot-actions">
+            <button className="btn coral" onClick={sendCheer} disabled={busy}>
+              {busy ? "Verifying session…" : "Send verified cheer (+RM 0.50)"}
+            </button>
+            <div className="row">
+              <Link to={"/pet/" + pet.id} className="small" style={{ fontWeight: 600 }}>Sponsor meals <span className="arr">→</span></Link>
+              <button className="btn ghost sm" onClick={() => { setCheerMsg(null); setIdx((i) => (i + 1) % SPOTLIGHT.length); }}>Next pet</button>
+            </div>
+          </div>
+        </div>
+        <div className="tiny" style={{ marginTop: 12 }}>Photos: Oxford-IIIT Pet (CC BY-SA 4.0). Profiles, sponsors and payments shown are simulated. Built by Scarttish.</div>
       </section>
 
       <section className="strip">
@@ -125,7 +112,7 @@ export default function Home() {
       </section>
 
       <section className="wrap sec">
-        <h2 style={{ maxWidth: "24ch", marginBottom: 24 }}>Every week a pet waits, the shelter pays — and the listing gets harder to notice.</h2>
+        <h2 style={{ maxWidth: "24ch", marginBottom: 32 }}>Every week a pet waits, the shelter pays — and the listing gets harder to notice.</h2>
         <div className="cols3">
           <div className="ed-col">
             <span className="ed-num">01</span>
@@ -145,42 +132,44 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap sec">
-        <div className="row-between" style={{ marginBottom: 18 }}>
-          <h2 style={{ margin: 0 }}>Four steps, three models, one ledger</h2>
-          <div className="row">
-            <Link to="/pets" className="btn sm">Explore 12 demo pets →</Link>
-            <Link to="/trust" className="btn ghost sm">Inspect bot filter</Link>
+      <section className="soft-band">
+        <div className="wrap">
+          <div className="row-between">
+            <h2 style={{ margin: 0 }}>Four steps, three models, one honest ledger</h2>
+            <div className="row">
+              <Link to="/pets" className="btn sm">Explore 12 demo pets <span className="arr">→</span></Link>
+              <Link to="/trust" className="btn ghost sm">Inspect bot filter</Link>
+            </div>
           </div>
+          <ol className="steps">
+            <li><b>1 · Score the listing</b><p>A long-stay risk model (LightGBM JSON trees) and a PawScore photo model (int8 EfficientNet-B0) run locally. The rescuer gets risk, expected wait, photo tips and a care-days goal.</p></li>
+            <li><b>2 · Fund the wait</b><p>The goal is sized from predicted wait days × daily care cost. Donors pick a Care Pack (RM 10–100) in Stripe test mode; the fee math is shown on every receipt.</p></li>
+            <li><b>3 · Verify the love</b><p>Sharing a collectible pet card earns a sponsor match (RM 0.50 per verified share, RM 150 cap per pet). The behaviour model plus rules decide what counts.</p></li>
+            <li><b>4 · Pay the shelter</b><p>Mock sponsor brands commit a pool; matched funds are settled as simulated Stripe transfers. The ledger keeps donations, matches and blocked actions separate.</p></li>
+          </ol>
         </div>
-        <ol className="steps">
-          <li><b>01 · Score the listing</b><p>A long-stay risk model (LightGBM JSON trees) and a PawScore photo model (int8 EfficientNet-B0) run locally. The rescuer gets risk, expected wait, photo tips and a care-days goal.</p></li>
-          <li><b>02 · Fund the wait</b><p>The goal is sized from predicted wait days × daily care cost. Donors pick a Care Pack (RM 10–100) in Stripe test mode; the fee math is shown on every receipt.</p></li>
-          <li><b>03 · Verify the love</b><p>Sharing a collectible pet card earns a sponsor match (RM 0.50 per verified share, RM 150 cap per pet). The behaviour model plus rules decide what counts.</p></li>
-          <li><b>04 · Pay the shelter</b><p>Mock sponsor brands commit a pool; matched funds are settled as simulated Stripe transfers. The ledger keeps donations, matches and blocked actions separate.</p></li>
-        </ol>
       </section>
 
       <section className="wrap sec">
-        <h2 style={{ maxWidth: "26ch", marginBottom: 24 }}>Built to survive rescuer splits, bot raids, and real unit economics.</h2>
+        <h2 style={{ maxWidth: "26ch", marginBottom: 32 }}>Built to survive rescuer splits, bot raids, and real unit economics.</h2>
         <div className="cols3">
           <div className="ed-col">
-            <span className="ed-num ink">MODEL A</span>
+            <span className="ed-num">MODEL A</span>
             <h3>Rescuer-grouped urgency</h3>
             <p>Grouped 5-fold CV by RescuerID (no rescuer in both train and validation), calibrated probabilities, leakage ablation, and a funding backtest: RM 50,000 funds 92% long-stay pets vs 52% random.</p>
-            <p><Link to="/economics">See the backtest →</Link></p>
+            <Link to="/economics">See the backtest <span className="arr">→</span></Link>
           </div>
           <div className="ed-col">
-            <span className="ed-num ink">MODEL B</span>
+            <span className="ed-num">MODEL B</span>
             <h3>PawScore + Portrait Studio</h3>
-            <p>The CNN predicts the 0–100 Pawpularity score and 12 composition flags. The app turns flags into actionable tips and powers a 4-theme collectible Portrait Studio (RM 15, 10% to PetFinder.my).</p>
-            <p><Link to="/method">Validation details →</Link></p>
+            <p>The CNN predicts the 0–100 Pawpularity score and 12 composition flags. The app turns flags into actionable tips and powers a 4-edition collectible Portrait Studio (RM 15, 10% to PetFinder.my).</p>
+            <Link to="/method">Validation details <span className="arr">→</span></Link>
           </div>
           <div className="ed-col">
-            <span className="ed-num ink">MODEL C</span>
+            <span className="ed-num">MODEL C</span>
             <h3>Verified engagement</h3>
-            <p>A LightGBM behaviour classifier (human vs obvious vs stealthy bots, 3% label noise) sits behind deterministic rules. Fire a 40-session bot raid and watch the telemetry matrix live.</p>
-            <p><Link to="/sponsors">Launch bot raid →</Link></p>
+            <p>A LightGBM behaviour classifier (human vs obvious vs stealthy bots, 3% label noise) sits behind deterministic rules. Fire a 40-session bot raid and watch the defense grid live.</p>
+            <Link to="/sponsors">Launch bot raid <span className="arr">→</span></Link>
           </div>
         </div>
       </section>
@@ -188,14 +177,14 @@ export default function Home() {
       <section className="wrap sec">
         <div className="band">
           <div>
-            <div className="kicker light">UNIT ECONOMICS · 20,000-DRAW MONTE CARLO</div>
+            <div className="kicker light">Unit economics · 20,000-draw Monte Carlo</div>
             <h2 className="light">Per 1,000 visitors: {rm(netP10)} to {rm(netP90)} net raised (P10–P90), median {rm(netP50)}.</h2>
             <p className="light muted-l">Explicit assumptions (1.2–3.5% visit-to-gift conversion, RM 15–45 median gift, 3–10% share rate). Inference cost is $0; the only marginal cost is the payment fee (3% + RM 1.00 domestic card, Stripe Malaysia). Transparent simulation, not observed revenue.</p>
           </div>
           <div className="band-r">
             <div className="big-usd">$0<span>inference / 1,000 users</span></div>
             <div className="tiny muted-l" style={{ marginTop: 8 }}>API alternative: ~$2 per 1,000 photo calls. Break-even: one RM 25 donation.</div>
-            <Link to="/economics" className="btn light">Open the calculator →</Link>
+            <Link to="/economics" className="btn light">Open the calculator <span className="arr">→</span></Link>
           </div>
         </div>
       </section>

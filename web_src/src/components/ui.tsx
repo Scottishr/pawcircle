@@ -1,8 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 export const NAV = [
-  { to: "/", label: "Index" },
+  { to: "/", label: "Home" },
   { to: "/pets", label: "Pets" },
   { to: "/studio", label: "Rescue studio" },
   { to: "/sponsors", label: "Sponsors" },
@@ -14,12 +14,46 @@ export const NAV = [
 export function Nav() {
   const loc = useLocation();
   const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement | null>(null);
+  const [pill, setPill] = useState<{ x: number; w: number; show: boolean }>({ x: 0, w: 0, show: false });
+
   useEffect(() => setOpen(false), [loc.pathname]);
+
+  useLayoutEffect(() => {
+    const update = () => {
+      const root = navRef.current;
+      if (!root) return;
+      const active = root.querySelector("a.on") as HTMLElement | null;
+      if (!active) { setPill((p) => ({ ...p, show: false })); return; }
+      setPill({ x: active.offsetLeft, w: active.offsetWidth, show: true });
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [loc.pathname]);
+
   return (
     <header className="nav">
       <div className="wrap nav-in">
-        <Link to="/" className="brand"><span className="brand-sq" />PawCircle</Link>
-        <nav className={"links" + (open ? " open" : "")}>
+        <Link to="/" className="brand">
+          <svg className="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <circle cx="12" cy="14" r="5.5" fill="currentColor" />
+            <circle cx="6.2" cy="8.2" r="2.3" fill="var(--accent)" />
+            <circle cx="12" cy="5.5" r="2.3" fill="var(--accent)" />
+            <circle cx="17.8" cy="8.2" r="2.3" fill="var(--accent)" />
+          </svg>
+          <span>PawCircle</span>
+        </Link>
+        <nav ref={navRef} className={"links" + (open ? " open" : "")}>
+          <span
+            className="nav-pill"
+            aria-hidden="true"
+            style={{
+              opacity: pill.show ? 1 : 0,
+              width: pill.w,
+              transform: `translate3d(${pill.x}px, 0, 0)`,
+            }}
+          />
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className={loc.pathname === n.to || (n.to !== "/" && loc.pathname.startsWith(n.to)) ? "on" : ""}>{n.label}</Link>
           ))}
@@ -35,11 +69,19 @@ export function Footer() {
     <footer className="foot">
       <div className="wrap foot-in">
         <div>
-          <div className="brand"><span className="brand-sq" />PawCircle</div>
-          <p className="muted small" style={{ marginTop: 10 }}>Entry for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my - AI Fur Good</a> research hackathon. Built by Scarttish.</p>
+          <div className="brand" style={{ marginBottom: 10 }}>
+            <svg className="brand-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="12" cy="14" r="5.5" fill="currentColor" />
+              <circle cx="6.2" cy="8.2" r="2.3" fill="var(--accent)" />
+              <circle cx="12" cy="5.5" r="2.3" fill="var(--accent)" />
+              <circle cx="17.8" cy="8.2" r="2.3" fill="var(--accent)" />
+            </svg>
+            <span>PawCircle</span>
+          </div>
+          <p className="muted small">An entry for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my - AI Fur Good</a> research hackathon. Built by Scarttish.</p>
         </div>
         <div className="foot-col">
-          <b>Simulation notice</b>
+          <b>Simulated</b>
           <p className="muted small">Payments use Stripe test mode / mock flows. Sponsors, pets, shelters and donors are fictional. No real money moves. Models run entirely in your browser.</p>
         </div>
         <div className="foot-col">
@@ -68,14 +110,14 @@ export function Gauge({ value, label, sub, tone }: { value: number | null; label
     return () => cancelAnimationFrame(id);
   }, [value]);
   const v = value == null ? 0 : Math.max(0, Math.min(1, value));
-  const r = 52, c = 2 * Math.PI * r;
+  const r = 50, c = 2 * Math.PI * r;
   return (
     <div className="gauge">
       <svg viewBox="0 0 120 120" width="124" height="124">
-        <circle cx="60" cy="60" r={r} fill="none" stroke="#e4dfd3" strokeWidth="9" />
+        <circle cx="60" cy="60" r={r} fill="none" stroke="#ebebf0" strokeWidth="10" />
         <circle
           className="arc"
-          cx="60" cy="60" r={r} fill="none" stroke={`var(--${tone})`} strokeWidth="9"
+          cx="60" cy="60" r={r} fill="none" stroke={`var(--${tone})`} strokeWidth="10" strokeLinecap="round"
           strokeDasharray={`${mounted ? c * v : 0} ${c}`} transform="rotate(-90 60 60)"
         />
       </svg>
