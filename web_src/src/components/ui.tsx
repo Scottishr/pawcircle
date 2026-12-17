@@ -1,0 +1,120 @@
+import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState, type ReactNode } from "react";
+
+export const NAV = [
+  { to: "/", label: "Home" },
+  { to: "/pets", label: "Pets" },
+  { to: "/studio", label: "Rescue studio" },
+  { to: "/sponsors", label: "Sponsors" },
+  { to: "/trust", label: "Trust" },
+  { to: "/economics", label: "Economics" },
+  { to: "/method", label: "Method" },
+];
+
+export function Nav() {
+  const loc = useLocation();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [loc.pathname]);
+  return (
+    <header className="nav">
+      <div className="wrap nav-in">
+        <Link to="/" className="brand"><span className="brand-dot" />PawCircle</Link>
+        <nav className={"links" + (open ? " open" : "")}>
+          {NAV.map((n) => (
+            <Link key={n.to} to={n.to} className={loc.pathname === n.to || (n.to !== "/" && loc.pathname.startsWith(n.to)) ? "on" : ""}>{n.label}</Link>
+          ))}
+        </nav>
+        <button className="burger" aria-label="menu" onClick={() => setOpen(!open)}>☰</button>
+      </div>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="foot">
+      <div className="wrap foot-in">
+        <div>
+          <div className="brand"><span className="brand-dot" />PawCircle</div>
+          <p className="muted small">An entry for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my - AI Fur Good</a> research hackathon. Built by Scottishr with AI assistance (disclosed).</p>
+        </div>
+        <div className="foot-col">
+          <b>Simulated</b>
+          <p className="muted small">Payments use Stripe test mode / mock flows. Sponsors, pets, shelters and donors are fictional. No real money moves. Models run entirely in your browser.</p>
+        </div>
+        <div className="foot-col">
+          <b>Data & licences</b>
+          <p className="muted small">Trained on PetFinder.my Adoption Prediction & Pawpularity starter data (competition use only). Demo photos: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/" target="_blank" rel="noreferrer">Oxford-IIIT Pet</a>, Parkhi et al. 2012, CC BY-SA 4.0. Code MIT. Icons: none.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: string; tone?: "teal" | "coral" | "sun" }) {
+  return (
+    <div className={"stat " + (tone ?? "teal")}>
+      <div className="stat-v">{value}</div>
+      <div className="stat-l">{label}</div>
+      {hint && <div className="stat-h">{hint}</div>}
+    </div>
+  );
+}
+
+export function Gauge({ value, label, sub, tone }: { value: number; label: string; sub?: string; tone: "teal" | "coral" | "sun" }) {
+  const v = Math.max(0, Math.min(1, value));
+  const r = 52, c = 2 * Math.PI * r;
+  return (
+    <div className="gauge">
+      <svg viewBox="0 0 120 120" width="128" height="128">
+        <circle cx="60" cy="60" r={r} fill="none" stroke="#e9e0cf" strokeWidth="12" />
+        <circle cx="60" cy="60" r={r} fill="none" stroke={`var(--${tone})`} strokeWidth="12" strokeLinecap="round"
+          strokeDasharray={`${c * v} ${c}`} transform="rotate(-90 60 60)" />
+      </svg>
+      <div className="gauge-c"><b>{Math.round(v * 100)}%</b><span>{sub}</span></div>
+      <div className="gauge-l">{label}</div>
+    </div>
+  );
+}
+
+export function Bar({ frac, tone = "teal" }: { frac: number; tone?: "teal" | "coral" | "sun" }) {
+  return <div className="bar"><div className={"bar-fill " + tone} style={{ width: `${Math.max(0, Math.min(1, frac)) * 100}%` }} /></div>;
+}
+
+export function Chip({ children, tone = "grey" }: { children: ReactNode; tone?: "grey" | "teal" | "coral" | "sun" }) {
+  return <span className={"chip " + tone}>{children}</span>;
+}
+
+export function Modal({ open, onClose, children, wide }: { open: boolean; onClose: () => void; children: ReactNode; wide?: boolean }) {
+  useEffect(() => {
+    if (!open) return;
+    const f = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="modal-bg" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className={"modal" + (wide ? " wide" : "")}>
+        <button className="modal-x" onClick={onClose} aria-label="close">×</button>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function Page({ title, kicker, lead, children }: { title: string; kicker?: string; lead?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="page wrap">
+      <header className="ph">
+        {kicker && <div className="kicker">{kicker}</div>}
+        <h1>{title}</h1>
+        {lead && <p className="lead">{lead}</p>}
+      </header>
+      {children}
+    </div>
+  );
+}
+
+export const rm = (n: number) => "RM " + (Math.abs(n) < 10 && n !== 0 ? n.toFixed(2).replace(/0+$/, "").replace(/\.$/, "") : Math.round(n).toLocaleString("en-MY"));
+export const pct = (n: number, d = 0) => (n * 100).toFixed(d) + "%";

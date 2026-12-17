@@ -1,0 +1,9 @@
+node_modules
+dist
+*.parquet
+*.pt
+*.zip
+data/
+outputs/
+ref/
+demo_assets/

@@ -1,0 +1,14 @@
+{
+  "id": "scarttish/pawcircle-petfinder-my-ai-fur-good-engine",
+  "title": "PawCircle: PetFinder.my AI Fur Good engine",
+  "code_file": "pawcircle-engine.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": ["petfinder-ai-fur-good"],
+  "kernel_sources": [],
+  "keywords": []
+}
