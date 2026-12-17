@@ -213,7 +213,7 @@ export default function Home() {
         <div className="wrap hero-cinema-in">
           <div className="hero-copy anim-in">
             <div className="hero-eyebrow">Built by Scarttish for Malaysian shelters</div>
-            <h1>Keep the long-wait pets fed while they find home.</h1>
+            <h1>Keep the long-wait pets fed while they find a home</h1>
             <p className="hero-lead">PawCircle spots which shelter animals are most likely to wait months, helps rescuers take clearer photos, and turns verified shares into meals.</p>
             <div className="hero-action-stack">
               <BoneButton to="/pets">Meet waiting pets</BoneButton>
@@ -265,7 +265,7 @@ export default function Home() {
                 <span>{pet.shelter}</span>
               </div>
               <h2>Meet {pet.name}</h2>
-              <p className="stage-one-liner">{pet.story.split(".")[0]}.</p>
+              <p className="stage-one-liner">{pet.story.split(".")[0].trim()}.</p>
               {cheerMsg && <div className={"spot-status" + (cheerMsg.ok ? "" : " bad")}>{cheerMsg.text}</div>}
               <div className="pet-stage-actions">
                 <BoneButton onClick={sendCheer} className="sm-bone">

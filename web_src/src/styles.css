@@ -1981,3 +1981,99 @@ textarea.in { resize: vertical; }
   .care-grid { grid-template-columns: 1fr; }
   .care-band { padding: 48px 0; }
 }
+
+/* ===== v10: Cross-Site QA & Subpage Craft Polish ===== */
+.hero-sublinks { gap: 18px; }
+.hero-sublinks .sep { opacity: 0.35; }
+
+/* Tighter subpage above-the-fold rhythm */
+.page { padding-top: 32px; padding-bottom: 64px; }
+.ph { margin-bottom: 24px; }
+.ph h1 { font-size: clamp(2rem, 3.8vw, 3rem); margin-bottom: 10px; }
+.sec-tight { margin-top: 28px; }
+
+/* Unified crisp KPI baseline */
+.kpi-row .stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 22px;
+  background: var(--surface);
+  border-radius: 18px;
+}
+.kpi-row .stat.kpi-ink .stat-v { color: var(--ink); }
+.kpi-row .stat.coral .stat-v { color: var(--accent); }
+.kpi-row .stat-l { min-height: 22px; color: var(--ink-2); }
+.kpi-row .stat-h { margin-top: 8px; }
+
+/* Studio grouped form + sticky photo panel */
+.form-group-h {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.studio { align-items: start; }
+.studio-sticky {
+  position: sticky;
+  top: 94px;
+}
+@media (max-width: 860px) {
+  .studio-sticky { position: static; }
+}
+
+/* Pets card hover cue & sharper metadata contrast */
+.pc-breed { font-size: 0.86rem; color: var(--ink-2); font-weight: 500; }
+.pc-meta { color: var(--ink-2); opacity: 0.85; }
+.pc-sep { opacity: 0.45; margin: 0 2px; }
+.pc-match-on { color: var(--teal); font-weight: 700; }
+.pc-hover-cue {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 15, 14, 0.82);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .petcard:hover .pc-hover-cue {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Method scannable spec list */
+.spec-list {
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.spec-list > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.spec-list dt {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+.spec-list dd {
+  margin: 0;
+  color: var(--muted);
+}
