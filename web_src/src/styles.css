@@ -100,7 +100,7 @@ img { display: block; max-width: 100%; }
   -webkit-backdrop-filter: blur(24px);
   display: grid;
   place-items: center;
-  transition: opacity 360ms var(--ease-out), transform 380ms var(--ease-out), filter 360ms var(--ease-out);
+  transition: opacity 650ms var(--ease-out), transform 680ms var(--ease-out), filter 650ms var(--ease-out);
   will-change: opacity, transform;
 }
 .boot-splash.exit {
@@ -115,7 +115,7 @@ img { display: block; max-width: 100%; }
   align-items: center;
   text-align: center;
   gap: 10px;
-  animation: bootLogoIn 420ms var(--ease-snap) both;
+  animation: bootLogoIn 720ms var(--ease-out) both;
 }
 .boot-logo {
   width: 68px;
@@ -149,15 +149,15 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(90deg, var(--accent), #f59e0b, var(--teal));
   border-radius: 999px;
   transform-origin: left center;
-  animation: bootSweep 620ms var(--ease-out) forwards;
+  animation: bootSweep 1250ms var(--ease-out) forwards;
 }
 
 /* Page-to-page route transition (blur-bridge + vertical lift, 280ms GPU) */
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.992);
-    filter: blur(5px);
+    transform: translate3d(0, 22px, 0) scale(0.985);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
@@ -166,7 +166,7 @@ img { display: block; max-width: 100%; }
   }
 }
 .page-stage {
-  animation: pageEnter 320ms var(--ease-snap) both;
+  animation: pageEnter 620ms var(--ease-out) both;
   will-change: transform, opacity;
 }
 
@@ -186,7 +186,7 @@ img { display: block; max-width: 100%; }
   transform-origin: left center;
   z-index: 100;
   pointer-events: none;
-  animation: routeGlide 420ms var(--ease-out) forwards;
+  animation: routeGlide 780ms var(--ease-out) forwards;
 }
 
 /* Subtle section entrance */
@@ -202,10 +202,10 @@ img { display: block; max-width: 100%; }
   from { opacity: 0; transform: scale(0.86); }
   to { opacity: 1; transform: scale(1); }
 }
-.anim-in { animation: softUp 360ms var(--ease-out) both; }
-.anim-d1 { animation-delay: 60ms; }
-.anim-d2 { animation-delay: 120ms; }
-.anim-d3 { animation-delay: 180ms; }
+.anim-in { animation: softUp 720ms var(--ease-out) both; }
+.anim-d1 { animation-delay: 140ms; }
+.anim-d2 { animation-delay: 260ms; }
+.anim-d3 { animation-delay: 380ms; }
 
 /* Kicker */
 .kicker {
@@ -307,7 +307,7 @@ img { display: block; max-width: 100%; }
   border: 1px solid rgba(29, 29, 31, 0.06);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(0, 0, 0, 0.03);
   white-space: nowrap;
-  transition: transform 180ms var(--ease-out), background-color 180ms ease-out, color 160ms ease-out, box-shadow 200ms ease-out, border-color 180ms ease-out;
+  transition: transform 340ms var(--ease-out), background-color 320ms ease-out, color 280ms ease-out, box-shadow 360ms ease-out, border-color 320ms ease-out;
 }
 .nav-ic {
   display: inline-flex;
@@ -361,7 +361,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: -0.01em;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 180ms var(--ease-out), background-color 180ms ease-out, box-shadow 200ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+  transition: transform 340ms var(--ease-out), background-color 320ms ease-out, box-shadow 360ms ease-out, color 280ms ease-out, border-color 320ms ease-out;
 }
 .btn .arr, a .arr {
   display: inline-block;
@@ -1138,7 +1138,7 @@ textarea.in { resize: vertical; }
   font-weight: 700;
   font-size: 0.94rem;
   letter-spacing: -0.01em;
-  transition: transform 220ms var(--ease-out), filter 200ms ease-out;
+  transition: transform 380ms var(--ease-out), filter 320ms ease-out;
   will-change: transform;
 }
 .bone-core {
@@ -1226,7 +1226,7 @@ textarea.in { resize: vertical; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 240ms cubic-bezier(0.22, 1.4, 0.36, 1);
+  transition: transform 460ms cubic-bezier(0.22, 1.35, 0.36, 1);
   will-change: transform;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -1317,8 +1317,8 @@ textarea.in { resize: vertical; }
 /* ===== v7: Scroll-Popout Reveals, Full-Screen Pet Showcase & Colourful Pet-Store Tiles ===== */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 34px, 0) scale(0.965);
-  transition: opacity 620ms var(--ease-out), transform 680ms var(--ease-snap);
+  transform: translate3d(0, 48px, 0) scale(0.95);
+  transition: opacity 920ms var(--ease-out), transform 980ms var(--ease-out);
   will-change: opacity, transform;
 }
 .reveal.shown {
@@ -1330,7 +1330,7 @@ textarea.in { resize: vertical; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 260ms cubic-bezier(0.22, 1.4, 0.36, 1);
+  transition: transform 460ms cubic-bezier(0.22, 1.35, 0.36, 1);
   will-change: transform;
 }
 .toy-pad.toy-coral { background: #fff5f2; border-color: rgba(229, 77, 46, 0.16); }
@@ -1363,8 +1363,8 @@ textarea.in { resize: vertical; }
   height: 100%;
   object-fit: cover;
   object-position: center 28%;
-  animation: stagePhotoIn 520ms var(--ease-out) both;
-  transition: transform 900ms var(--ease-out);
+  animation: stagePhotoIn 880ms var(--ease-out) both;
+  transition: transform 1400ms var(--ease-out);
 }
 .pet-stage-full:hover .pet-stage-img { transform: scale(1.035); }
 .pet-stage-scrim {
@@ -1474,7 +1474,7 @@ textarea.in { resize: vertical; }
   border-radius: 24px;
   text-decoration: none;
   color: var(--ink);
-  transition: transform 240ms var(--ease-out), box-shadow 240ms ease-out;
+  transition: transform 420ms var(--ease-out), box-shadow 420ms ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
   .pack-tile:hover {

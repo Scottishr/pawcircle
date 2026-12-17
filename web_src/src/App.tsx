@@ -20,8 +20,8 @@ function BootSplash() {
 
   useEffect(() => {
     if (phase === "done") return;
-    const t1 = window.setTimeout(() => setPhase("exit"), 640);
-    const t2 = window.setTimeout(() => setPhase("done"), 1040);
+    const t1 = window.setTimeout(() => setPhase("exit"), 1350);
+    const t2 = window.setTimeout(() => setPhase("done"), 2050);
     return () => { window.clearTimeout(t1); window.clearTimeout(t2); };
   }, []);
 

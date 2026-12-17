@@ -190,7 +190,7 @@ export default function Home() {
         </Reveal>
         <div className="store-grid">
           {CARE_PACKS.map((pk, i) => (
-            <Reveal key={pk.name} delay={i * 70}>
+            <Reveal key={pk.name} delay={i * 120}>
               <Link to={"/pet/" + pet.id} className={"pack-tile " + pk.bg}>
                 <div className="pack-ic"><PackIcon kind={pk.icon} /></div>
                 <div className="pack-price">{pk.price}</div>
