@@ -1,6 +1,6 @@
 # YouTube upload kit (PetFinder.my - AI Fur Good)
 
-Use the file **`pawcircle_pitch.mp4`** (0:00, 1080p, narrated). Upload as **Public** or **Unlisted** (Public is recommended; the Kaggle rules only need a YouTube link in the Media Gallery).
+Use the file **`pawcircle_pitch.mp4`** (1080p, narrated). Upload as **Public** or **Unlisted** (Public is recommended; the Kaggle rules only need a YouTube link in the Media Gallery).
 
 ## Title
 
