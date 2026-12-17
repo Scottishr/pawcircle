@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Page, Bar, Chip, rm, pct } from "../components/ui";
-import { Celebration } from "../components/Celebration";
 import { SPONSORS, TOTAL_POOL } from "../data/sponsors";
 import { DEMO_PETS } from "../data/pets";
 import { ensureDemoPet } from "../lib/scoring";
@@ -14,7 +13,6 @@ type Tile = { id: number; kind: "human" | "bot" | "stealth" | "miss"; label: str
 export default function Sponsors() {
   const [tick, setTick] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [burst, setBurst] = useState(0);
   const [tiles, setTiles] = useState<Tile[]>([]);
   const [raid, setRaid] = useState<null | { humans: number; hVerified: number; bots: number; bBlocked: number; earned: number; ms: number }>(null);
   const ledger = getLedger();
@@ -52,20 +50,20 @@ export default function Sponsors() {
           await ensureDemoPet(p.id);
           addVerifiedAction(p.id, p.name, true, "Verified share (simulated human)");
           hVerified++; earned += 0.5;
-          built.push({ id: i, kind: "human", label: "✓" });
+          built.push({ id: i, kind: "human", label: "OK" });
         } else {
           addLedger({ kind: "blocked", petId: p.id, petName: p.name, amountRm: 0, from: "Simulated human (false positive)", verified: false, note: "Behaviour model flagged a human session" });
-          built.push({ id: i, kind: "miss", label: "!" });
+          built.push({ id: i, kind: "miss", label: "FP" });
         }
       } else {
         if (t.verified) {
           await ensureDemoPet(p.id);
           addVerifiedAction(p.id, p.name, true, "Verified share (MISSED bot)");
-          built.push({ id: i, kind: "miss", label: "?" });
+          built.push({ id: i, kind: "miss", label: "FN" });
         } else {
           addLedger({ kind: "blocked", petId: p.id, petName: p.name, amountRm: 0, from: kind === "stealth" ? "Stealth bot" : "Bot farm", verified: false, note: "Blocked by the bot filter (simulated)" });
           bBlocked++;
-          built.push({ id: i, kind: kind === "stealth" ? "stealth" : "bot", label: "✕" });
+          built.push({ id: i, kind: kind === "stealth" ? "stealth" : "bot", label: kind === "stealth" ? "SB" : "XX" });
         }
       }
       if (i % 4 === 3 || i === plan.length - 1) {
@@ -77,12 +75,10 @@ export default function Sponsors() {
     setRaid({ humans: 10, hVerified, bots: 30, bBlocked, earned, ms });
     setBusy(false);
     setTick((x) => x + 1);
-    if (bBlocked === 30) setBurst((b) => b + 1);
   };
 
   return (
     <Page kicker="Sponsors" title="A sponsor dashboard that can't be farmed" lead={<>Mock sponsor brands put real matching rules behind engagement: RM 0.50 per <b>verified</b> share, RM 150 cap per pet, and a hard budget per sponsor. Launch the live bot raid: 30 scripted & stealth bots attack the pool alongside 10 human sessions.</>}>
-      <Celebration trigger={burst} />
       <div className="cols3">
         <div className="stat"><div className="stat-v">{rm(TOTAL_POOL - payouts)}</div><div className="stat-l">sponsor pool left (mock)</div><div className="stat-h">{rm(payouts)} settled so far</div></div>
         <div className="stat coral"><div className="stat-v">{rm(matches)}</div><div className="stat-l">sponsor money unlocked by verified shares</div><div className="stat-h">{blocked} actions blocked</div></div>
@@ -116,9 +112,9 @@ export default function Sponsors() {
                 {tiles.map((t) => <div key={t.id} className={"raid-tile " + t.kind} title={t.kind}>{t.label}</div>)}
               </div>
               <div className="raid-legend">
-                <span><i style={{ background: "#10b981" }} /> Human verified (+RM 0.50)</span>
-                <span><i style={{ background: "#f43f5e" }} /> Obvious bot blocked</span>
-                <span><i style={{ background: "#f59e0b" }} /> Stealth bot caught</span>
+                <span><i style={{ background: "#0d6b53" }} /> OK: Human verified (+RM 0.50)</span>
+                <span><i style={{ background: "#d9381e" }} /> XX: Obvious bot blocked</span>
+                <span><i style={{ background: "#b45309" }} /> SB: Stealth bot caught</span>
               </div>
             </>
           )}

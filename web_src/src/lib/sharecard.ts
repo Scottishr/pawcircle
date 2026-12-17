@@ -16,10 +16,10 @@ export interface CardData {
 }
 
 export const CARD_THEMES: { id: CardTheme; label: string; swatch: string }[] = [
-  { id: "editorial", label: "Warm Editorial", swatch: "linear-gradient(135deg,#FFFBF4,#0D9488)" },
-  { id: "sunset", label: "Tropical Sunset", swatch: "linear-gradient(135deg,#FF5F45,#F59E0B)" },
-  { id: "midnight", label: "Midnight Gold", swatch: "linear-gradient(135deg,#0F172A,#0D9488)" },
-  { id: "polaroid", label: "Berry Keepsake", swatch: "linear-gradient(135deg,#7C3AED,#EC4899)" },
+  { id: "editorial", label: "Archival Bone", swatch: "#F5F2EB" },
+  { id: "sunset", label: "Vermilion Poster", swatch: "#D9381E" },
+  { id: "midnight", label: "Carbon Black", swatch: "#111111" },
+  { id: "polaroid", label: "Forest Proof", swatch: "#0D6B53" },
 ];
 
 export function renderCard(d: CardData, size: { w: number; h: number } = { w: 1080, h: 1350 }): HTMLCanvasElement {
@@ -29,65 +29,60 @@ export function renderCard(d: CardData, size: { w: number; h: number } = { w: 10
   const ctx = c.getContext("2d")!;
   const theme = d.theme ?? "editorial";
 
-  // Palette per theme
   const pal = {
     editorial: {
-      bg1: "#FFFBF4", bg2: "#F6EFE2", ink: "#121A18", sub: "#56635E",
-      accent: "#0D9488", coral: "#F04E37", sun: "#F59E0B",
-      card: "#FFFFFF", track: "#E8DFCE", footer: "#56635E",
+      bg: "#F5F2EB", ink: "#111111", sub: "#5E5D57", rule: "#111111",
+      accent: "#D9381E", ok: "#0D6B53", sun: "#B45309",
+      panel: "#FFFFFF", track: "#DFDACB",
     },
     sunset: {
-      bg1: "#FFF1EB", bg2: "#FFE4C8", ink: "#24130F", sub: "#7C4535",
-      accent: "#E11D48", coral: "#EA580C", sun: "#D97706",
-      card: "rgba(255,255,255,0.92)", track: "#F8D2BF", footer: "#7C4535",
+      bg: "#D9381E", ink: "#FFFFFF", sub: "#FFE3DC", rule: "#FFFFFF",
+      accent: "#FFFFFF", ok: "#FFFFFF", sun: "#FFE09E",
+      panel: "#111111", track: "rgba(255,255,255,0.28)",
     },
     midnight: {
-      bg1: "#0F172A", bg2: "#132A2E", ink: "#F8FAFC", sub: "#94A3B8",
-      accent: "#2DD4BF", coral: "#FB7185", sun: "#FBBF24",
-      card: "rgba(255,255,255,0.08)", track: "rgba(255,255,255,0.14)", footer: "#94A3B8",
+      bg: "#111111", ink: "#FFFFFF", sub: "#A8A69E", rule: "#383834",
+      accent: "#FF6B52", ok: "#34D399", sun: "#F4B942",
+      panel: "#1B1B18", track: "#2F2F2A",
     },
     polaroid: {
-      bg1: "#FAF5FF", bg2: "#FCE7F3", ink: "#1E1233", sub: "#6B548A",
-      accent: "#7C3AED", coral: "#DB2777", sun: "#D97706",
-      card: "#FFFFFF", track: "#E9D5FF", footer: "#6B548A",
+      bg: "#0D6B53", ink: "#FFFFFF", sub: "#D2ECE3", rule: "#FFFFFF",
+      accent: "#F4B942", ok: "#FFFFFF", sun: "#F4B942",
+      panel: "#084838", track: "rgba(255,255,255,0.25)",
     },
   }[theme];
 
-  // Background gradient + soft ambient glow
-  const bg = ctx.createLinearGradient(0, 0, size.w, size.h);
-  bg.addColorStop(0, pal.bg1);
-  bg.addColorStop(1, pal.bg2);
-  ctx.fillStyle = bg;
+  // Flat archival ground — zero gradients
+  ctx.fillStyle = pal.bg;
   ctx.fillRect(0, 0, size.w, size.h);
 
-  const glow = ctx.createRadialGradient(size.w * 0.85, size.h * 0.12, 20, size.w * 0.85, size.h * 0.12, 420);
-  glow.addColorStop(0, theme === "midnight" ? "rgba(45,212,191,0.22)" : "rgba(255,95,69,0.14)");
-  glow.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, size.w, size.h);
-
-  // Header
-  ctx.fillStyle = pal.ink;
-  ctx.font = "900 54px Fraunces, Georgia, serif";
-  ctx.fillText("PawCircle", 56, 88);
+  // Top 1px rule & Swiss masthead
   ctx.fillStyle = pal.accent;
-  ctx.font = "700 24px 'DM Sans', sans-serif";
-  ctx.fillText("SPONSOR THE WAIT · VERIFY THE LOVE", 56, 128);
+  ctx.fillRect(56, 52, 22, 22);
+  ctx.fillStyle = pal.ink;
+  ctx.font = "900 44px Archivo, Helvetica, sans-serif";
+  ctx.fillText("PAWCIRCLE", 92, 78);
+
+  ctx.fillStyle = pal.sub;
+  ctx.font = "600 20px 'IBM Plex Mono', monospace";
+  ctx.fillText("SPONSOR THE WAIT · VERIFY THE LOVE", 56, 114);
 
   if (d.premium) {
-    ctx.fillStyle = pal.accent;
-    roundRect(ctx, size.w - 310, 44, 254, 48, 24);
-    ctx.fill();
-    ctx.fillStyle = theme === "midnight" ? "#0F172A" : "#FFFFFF";
-    ctx.font = "700 22px 'DM Sans', sans-serif";
-    ctx.fillText("COLLECTOR EDITION", size.w - 284, 75);
+    ctx.fillStyle = pal.ink;
+    ctx.fillRect(size.w - 310, 44, 254, 42);
+    ctx.fillStyle = pal.bg;
+    ctx.font = "700 20px 'IBM Plex Mono', monospace";
+    ctx.fillText("COLLECTOR EDITION", size.w - 288, 72);
   }
 
-  // Photo frame
+  ctx.fillStyle = pal.rule;
+  ctx.fillRect(56, 136, size.w - 112, 2);
+
+  // Sharp rectangular photo frame — zero rounded corners
   const py = 160, ph = 620;
   ctx.save();
   ctx.beginPath();
-  roundRect(ctx, 56, py, size.w - 112, ph, 38);
+  ctx.rect(56, py, size.w - 112, ph);
   ctx.clip();
   if (d.photo) {
     const s = Math.max((size.w - 112) / d.photo.width, ph / d.photo.height);
@@ -96,81 +91,71 @@ export function renderCard(d: CardData, size: { w: number; h: number } = { w: 10
   } else {
     ctx.fillStyle = pal.track;
     ctx.fillRect(56, py, size.w - 112, ph);
-    ctx.fillStyle = pal.sub;
-    ctx.font = "700 40px 'DM Sans'";
-    ctx.fillText("photo", 500, 480);
-  }
-  // Soft bottom vignette for readability
-  const vig = ctx.createLinearGradient(0, py + ph - 170, 0, py + ph);
-  vig.addColorStop(0, "rgba(0,0,0,0)");
-  vig.addColorStop(1, "rgba(0,0,0,0.58)");
-  ctx.fillStyle = vig;
-  ctx.fillRect(56, py + ph - 170, size.w - 112, 170);
-
-  if (!d.premium) {
-    ctx.fillStyle = "rgba(255,251,244,0.88)";
-    ctx.font = "700 22px 'DM Sans'";
-    ctx.fillText("DEMO · unlock watermark-free portrait for RM 15", 84, py + ph - 28);
-  } else if (d.note) {
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "italic 700 30px Fraunces, Georgia, serif";
-    ctx.fillText("“" + d.note.slice(0, 48) + "”", 84, py + ph - 32);
   }
   ctx.restore();
 
-  // Name & subtitle
-  ctx.fillStyle = pal.ink;
-  ctx.font = "900 66px Fraunces, Georgia, serif";
-  ctx.fillText(d.name, 56, 858);
-  ctx.fillStyle = pal.sub;
-  ctx.font = "500 28px 'DM Sans'";
-  ctx.fillText((d.note && !d.premium ? d.note.slice(0, 52) : d.species + " · rescue fundraising card"), 56, 898);
+  ctx.strokeStyle = pal.rule;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(56, py, size.w - 112, ph);
 
-  // Scores
-  const y = 948;
-  ctx.fillStyle = pal.card;
-  roundRect(ctx, 56, y, 464, 152, 28);
-  ctx.fill();
-  roundRect(ctx, 540, y, 484, 152, 28);
-  ctx.fill();
-  ctx.fillStyle = pal.sub;
-  ctx.font = "700 22px 'DM Sans'";
-  ctx.fillText("PAWSCORE (PHOTO APPEAL)", 84, y + 44);
-  ctx.fillText("LONG-STAY RISK (3+ MONTHS)", 568, y + 44);
-  ctx.fillStyle = pal.accent;
-  ctx.font = "900 74px Fraunces, Georgia, serif";
-  ctx.fillText(d.score == null ? "—" : Math.round(d.score) + "", 84, y + 124);
-  ctx.fillStyle = d.longStay >= 0.6 ? pal.coral : d.longStay >= 0.45 ? pal.sun : pal.accent;
-  ctx.fillText(Math.round(d.longStay * 100) + "%", 568, y + 124);
+  if (!d.premium) {
+    ctx.fillStyle = "rgba(17,17,17,0.82)";
+    ctx.fillRect(56, py + ph - 48, size.w - 112, 48);
+    ctx.fillStyle = "#F5F2EB";
+    ctx.font = "600 19px 'IBM Plex Mono', monospace";
+    ctx.fillText("DEMO PRINT · UNLOCK WATERMARK-FREE COLLECTOR PORTRAIT FOR RM 15", 76, py + ph - 17);
+  }
 
-  // Goal bar
-  const gy = 1152;
+  // Pet name + dedication
   ctx.fillStyle = pal.ink;
-  ctx.font = "700 28px 'DM Sans'";
-  ctx.fillText(`Care goal RM ${d.goal}  ·  raised RM ${Math.round(d.raised)}`, 56, gy);
+  ctx.font = "900 72px Archivo, Helvetica, sans-serif";
+  ctx.fillText(d.name.toUpperCase(), 56, 864);
+  ctx.fillStyle = pal.sub;
+  ctx.font = "500 24px 'IBM Plex Mono', monospace";
+  ctx.fillText((d.note ? "“" + d.note.slice(0, 46) + "”" : d.species.toUpperCase() + " · RESCUE CARE DOSSIER"), 56, 904);
+
+  // Two ruled metric blocks
+  const y = 936;
+  ctx.fillStyle = pal.panel;
+  ctx.fillRect(56, y, 472, 152);
+  ctx.fillRect(552, y, 472, 152);
+  ctx.strokeStyle = pal.rule;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(56, y, 472, 152);
+  ctx.strokeRect(552, y, 472, 152);
+
+  const pInk = theme === "sunset" ? "#FFFFFF" : pal.ink;
+  const pSub = theme === "sunset" ? "#B8B6AE" : pal.sub;
+  ctx.fillStyle = pSub;
+  ctx.font = "600 19px 'IBM Plex Mono', monospace";
+  ctx.fillText("PAWSCORE (0-100)", 82, y + 40);
+  ctx.fillText("LONG-STAY RISK (>=90D)", 578, y + 40);
+
+  ctx.fillStyle = pInk;
+  ctx.font = "700 74px 'IBM Plex Mono', monospace";
+  ctx.fillText(d.score == null ? "—" : Math.round(d.score) + "", 82, y + 124);
+  ctx.fillStyle = d.longStay >= 0.6 ? (theme === "sunset" ? "#FF6B52" : pal.accent) : pal.ok;
+  ctx.fillText(Math.round(d.longStay * 100) + "%", 578, y + 124);
+
+  // Care goal bar
+  const gy = 1144;
+  ctx.fillStyle = pal.ink;
+  ctx.font = "700 24px 'IBM Plex Mono', monospace";
+  ctx.fillText(`CARE GOAL RM ${d.goal}   /   RAISED RM ${Math.round(d.raised)}`, 56, gy);
   ctx.fillStyle = pal.track;
-  roundRect(ctx, 56, gy + 22, size.w - 112, 30, 15);
-  ctx.fill();
+  ctx.fillRect(56, gy + 20, size.w - 112, 18);
   const frac = Math.max(0.03, Math.min(1, d.raised / Math.max(d.goal, 1)));
-  ctx.fillStyle = pal.accent;
-  roundRect(ctx, 56, gy + 22, (size.w - 112) * frac, 30, 15);
-  ctx.fill();
+  ctx.fillStyle = pal.ok;
+  ctx.fillRect(56, gy + 20, (size.w - 112) * frac, 18);
 
-  ctx.fillStyle = pal.footer;
-  ctx.font = "500 23px 'DM Sans'";
-  ctx.fillText(d.url, 56, gy + 100);
-  ctx.fillText("Every verified share unlocks a RM 0.50 sponsor match · Built by Scarttish", 56, gy + 136);
+  // Footer rule
+  ctx.fillStyle = pal.rule;
+  ctx.fillRect(56, gy + 64, size.w - 112, 1);
+  ctx.fillStyle = pal.sub;
+  ctx.font = "500 19px 'IBM Plex Mono', monospace";
+  ctx.fillText(d.url, 56, gy + 102);
+  ctx.fillText("VERIFIED SHARE = RM 0.50 SPONSOR MATCH · BUILT BY SCARTTISH", 56, gy + 134);
   return c;
-}
-
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
 }
 
 export function downloadCanvas(c: HTMLCanvasElement, name: string) {

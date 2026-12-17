@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState, type ReactNode } from "react";
 
 export const NAV = [
-  { to: "/", label: "Home" },
+  { to: "/", label: "Index" },
   { to: "/pets", label: "Pets" },
   { to: "/studio", label: "Rescue studio" },
   { to: "/sponsors", label: "Sponsors" },
@@ -18,7 +18,7 @@ export function Nav() {
   return (
     <header className="nav">
       <div className="wrap nav-in">
-        <Link to="/" className="brand"><span className="brand-dot" />PawCircle</Link>
+        <Link to="/" className="brand"><span className="brand-sq" />PawCircle</Link>
         <nav className={"links" + (open ? " open" : "")}>
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className={loc.pathname === n.to || (n.to !== "/" && loc.pathname.startsWith(n.to)) ? "on" : ""}>{n.label}</Link>
@@ -35,11 +35,11 @@ export function Footer() {
     <footer className="foot">
       <div className="wrap foot-in">
         <div>
-          <div className="brand"><span className="brand-dot" />PawCircle</div>
-          <p className="muted small">An entry for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my - AI Fur Good</a> research hackathon. Built by Scarttish.</p>
+          <div className="brand"><span className="brand-sq" />PawCircle</div>
+          <p className="muted small" style={{ marginTop: 10 }}>Entry for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my - AI Fur Good</a> research hackathon. Built by Scarttish.</p>
         </div>
         <div className="foot-col">
-          <b>Simulated</b>
+          <b>Simulation notice</b>
           <p className="muted small">Payments use Stripe test mode / mock flows. Sponsors, pets, shelters and donors are fictional. No real money moves. Models run entirely in your browser.</p>
         </div>
         <div className="foot-col">
@@ -71,11 +71,11 @@ export function Gauge({ value, label, sub, tone }: { value: number | null; label
   const r = 52, c = 2 * Math.PI * r;
   return (
     <div className="gauge">
-      <svg viewBox="0 0 120 120" width="128" height="128">
-        <circle cx="60" cy="60" r={r} fill="none" stroke="#ece4d5" strokeWidth="12" />
+      <svg viewBox="0 0 120 120" width="124" height="124">
+        <circle cx="60" cy="60" r={r} fill="none" stroke="#e4dfd3" strokeWidth="9" />
         <circle
           className="arc"
-          cx="60" cy="60" r={r} fill="none" stroke={`var(--${tone})`} strokeWidth="12" strokeLinecap="round"
+          cx="60" cy="60" r={r} fill="none" stroke={`var(--${tone})`} strokeWidth="9"
           strokeDasharray={`${mounted ? c * v : 0} ${c}`} transform="rotate(-90 60 60)"
         />
       </svg>

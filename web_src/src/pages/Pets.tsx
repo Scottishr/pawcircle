@@ -47,7 +47,7 @@ export default function Pets() {
       </div>
 
       <div className="grid">
-        {DEMO_PETS.filter((p) => filter === "all" || p.species === filter).map((d) => {
+        {(list.length > 0 ? list : DEMO_PETS.filter((p) => filter === "all" || p.species === filter)).map((d) => {
           const s = scores[d.id]; const p = getPet(d.id);
           const raised = p?.raisedRm ?? 0; const goal = p?.goalRm ?? careGoal(s?.expWaitDays ?? 60, d.input.quantity); const match = matchTotal(d.id);
           return (

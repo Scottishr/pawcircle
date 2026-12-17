@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Bar, Chip, Gauge, Modal, rm, pct } from "../components/ui";
-import { Celebration } from "../components/Celebration";
 import { DEMO_PETS, breedName } from "../data/pets";
 import { ensureDemoPet } from "../lib/scoring";
 import { loadBotModel } from "../lib/models";
@@ -27,12 +26,10 @@ export default function PetPage() {
   const [pet, setPet] = useState<StoredPet | undefined>(() => (id ? getPet(id) : undefined));
   const [err, setErr] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>(null);
-  const [burst, setBurst] = useState(0);
   const [, setTick] = useState(0);
-  const refresh = (celebrate = false) => {
+  const refresh = () => {
     if (id) setPet(getPet(id));
     setTick((t) => t + 1);
-    if (celebrate) setBurst((b) => b + 1);
   };
 
   useEffect(() => {
@@ -50,7 +47,6 @@ export default function PetPage() {
 
   return (
     <div className="wrap page petpage">
-      <Celebration trigger={burst} />
       <div className="crumb"><Link to="/pets">← All pets</Link><span className="muted">/</span><span>{pet.shelter}</span><Chip tone="sun">demo pet</Chip></div>
       <div className="pp">
         <div className="pp-l">
@@ -93,7 +89,7 @@ export default function PetPage() {
             <div className="row-between small muted"><span>{pct(raised / Math.max(goal, 1))} funded</span><span>{pet.donors} donors · {pet.shares} shares</span></div>
             <div className="kv"><span>Sponsor match earned</span><b>{rm(match)}</b><span className="tiny muted">(RM 0.50 per verified share, cap RM 150)</span></div>
             <div className="row wrap-row" style={{ marginTop: 14 }}>
-              <button className="btn" onClick={() => setMode("donate")}>Donate</button>
+              <button className="btn coral" onClick={() => setMode("donate")}>Donate</button>
               <button className="btn ghost" onClick={() => setMode("share")}>Verify & share</button>
               {!pet.premium && <button className="btn berry sm" onClick={() => setMode("premium")}>Portrait · RM 15</button>}
             </div>
@@ -111,9 +107,9 @@ export default function PetPage() {
           </div>
         </aside>
       </div>
-      {mode === "donate" && <DonateModal pet={pet} onClose={() => setMode(null)} onDone={() => refresh(true)} />}
-      {mode === "share" && <ShareModal pet={pet} onClose={() => setMode(null)} onDone={(ok) => refresh(ok)} />}
-      {mode === "premium" && <PremiumModal pet={pet} onClose={() => setMode(null)} onDone={() => refresh(true)} />}
+      {mode === "donate" && <DonateModal pet={pet} onClose={() => setMode(null)} onDone={refresh} />}
+      {mode === "share" && <ShareModal pet={pet} onClose={() => setMode(null)} onDone={refresh} />}
+      {mode === "premium" && <PremiumModal pet={pet} onClose={() => setMode(null)} onDone={refresh} />}
     </div>
   );
 }
@@ -193,7 +189,7 @@ function DonateModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () => 
   );
 }
 
-function ShareModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () => void; onDone: (ok: boolean) => void }) {
+function ShareModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () => void; onDone: () => void }) {
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
   const [theme, setTheme] = useState<CardTheme>("editorial");
   const [note, setNote] = useState("");
@@ -216,7 +212,7 @@ function ShareModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () => v
     await new Promise((r) => setTimeout(r, 350));
     const trust = await check(pet.id); setT(trust);
     addVerifiedAction(pet.id, pet.name, trust.verified, "Verified share of the share card");
-    setBusy(false); onDone(trust.verified);
+    setBusy(false); onDone();
   };
   const copy = async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + "#/pet/" + pet.id); setCopied(true); } catch { /* ignore */ } };
   const [copied, setCopied] = useState(false);
