@@ -1,7 +1,7 @@
 import * as ort from "onnxruntime-web";
 
 ort.env.wasm.numThreads = 1;
-ort.env.wasm.wasmPaths = "./ort/";
+ort.env.wasm.wasmPaths = new URL("ort/", document.baseURI).href;
 
 let session: ort.InferenceSession | null = null;
 let loadErr: string | null = null;
