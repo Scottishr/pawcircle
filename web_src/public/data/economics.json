@@ -1,0 +1,112 @@
+{
+ "conservative": {
+  "gross_p10": 141.10606429756783,
+  "gross_p50": 276.9551654517843,
+  "gross_p90": 495.1201368920678,
+  "net_p10": 141.726711678809,
+  "net_p50": 269.06191450908995,
+  "net_p90": 477.15187481209773,
+  "gross_mean": 302.128654904776,
+  "net_mean": 293.7160198826327,
+  "donations_mean": 14.4138,
+  "shares_mean": 39.90735
+ },
+ "base": {
+  "gross_p10": 684.3558177256654,
+  "gross_p50": 1337.0569556486882,
+  "gross_p90": 2464.8464399623513,
+  "net_p10": 659.8672217063447,
+  "net_p50": 1278.351019130987,
+  "net_p90": 2362.1552162681364,
+  "gross_mean": 1472.388408480878,
+  "net_mean": 1410.514191101452,
+  "donations_mean": 42.28025,
+  "shares_mean": 65.10645
+ },
+ "optimistic": {
+  "gross_p10": 2462.643450852722,
+  "gross_p50": 4213.111032802233,
+  "gross_p90": 6876.100987564586,
+  "net_p10": 2367.5865389000187,
+  "net_p50": 4038.2121212530415,
+  "net_p90": 6606.407258045718,
+  "gross_mean": 4474.285359916127,
+  "net_mean": 4297.628816993643,
+  "donations_mean": 87.675,
+  "shares_mean": 119.85965
+ },
+ "unit_economics": {
+  "net_mean_rm_per_1000_users": 1410.514191101452,
+  "net_mean_usd_per_1000_users": 315.55127317705865,
+  "cost_usd_per_1000_users": 0.0,
+  "cost_to_raised_ratio": 0.0,
+  "api_alternative_usd_per_1000_users": 2.0,
+  "break_even_donations_api_option": 0.3576
+ },
+ "cost_assumptions": {
+  "hosting_usd_per_month_static": 0.0,
+  "inference_usd_per_1000_users": 0.0,
+  "cdn_usd_per_1000_users": 0.0,
+  "api_alternative_usd_per_1000_images": 2.0
+ },
+ "budget_backtest": {
+  "budget_rm": 50000.0,
+  "daily_cost_rm": 6.0,
+  "model": {
+   "pets_funded": 64,
+   "care_days": 8315.0,
+   "long_stay_share_funded": 0.921875
+  },
+  "random": {
+   "pets_funded": 138,
+   "care_days": 8300.5,
+   "long_stay_share_funded": 0.5217391304347826
+  },
+  "heuristic": {
+   "pets_funded": 98,
+   "care_days": 8194.5,
+   "long_stay_share_funded": 0.673469387755102
+  }
+ },
+ "ranking_backtest": {
+  "urgency_model": {
+   "precision_long_stay_top10pct": 0.8152101400933957,
+   "care_days_per_pet_top10pct": 108.75983989326217
+  },
+  "heuristic_few_photos_older": {
+   "precision_long_stay_top10pct": 0.5870580386924616,
+   "care_days_per_pet_top10pct": 77.42795196797866
+  },
+  "random": {
+   "precision_long_stay_top10pct": 0.4816544362908606,
+   "care_days_per_pet_top10pct": 60.458305537024685
+  }
+ },
+ "sensitivity_gross_rm_per_1000_users": {
+  "conv0.008_gift10": 144.00000000000003,
+  "conv0.008_gift15": 216.00000000000003,
+  "conv0.008_gift25": 360.00000000000006,
+  "conv0.008_gift35": 504.00000000000006,
+  "conv0.008_gift50": 720.0000000000001,
+  "conv0.012_gift10": 216.0,
+  "conv0.012_gift15": 324.0,
+  "conv0.012_gift25": 540.0,
+  "conv0.012_gift35": 756.0,
+  "conv0.012_gift50": 1080.0,
+  "conv0.016_gift10": 288.00000000000006,
+  "conv0.016_gift15": 432.00000000000006,
+  "conv0.016_gift25": 720.0000000000001,
+  "conv0.016_gift35": 1008.0000000000001,
+  "conv0.016_gift50": 1440.0000000000002,
+  "conv0.025_gift10": 450.00000000000006,
+  "conv0.025_gift15": 675.0000000000001,
+  "conv0.025_gift25": 1125.0000000000002,
+  "conv0.025_gift35": 1575.0000000000002,
+  "conv0.025_gift50": 2250.0000000000005,
+  "conv0.035_gift10": 630.0000000000001,
+  "conv0.035_gift15": 945.0000000000002,
+  "conv0.035_gift25": 1575.0000000000005,
+  "conv0.035_gift35": 2205.0000000000005,
+  "conv0.035_gift50": 3150.000000000001
+ }
+}

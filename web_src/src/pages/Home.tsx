@@ -75,10 +75,10 @@ const CARE_PACKS = [
     icon: "vet",
   },
   {
-    name: "Portrait Print",
+    name: "Digital portrait",
     price: "RM 15",
     tag: "10% to PetFinder.my",
-    desc: "Collectible high-res pet card in four studio themes.",
+    desc: "Collectible high-res pet card, four studio themes, instant download.",
     tone: "cp-slate",
     icon: "frame",
   },

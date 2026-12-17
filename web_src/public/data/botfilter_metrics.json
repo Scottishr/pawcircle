@@ -1,0 +1,142 @@
+{
+ "auc_gbm": 0.9666921489359837,
+ "pr_auc_gbm": 0.9540614350430332,
+ "brier_gbm": 0.029920398472324177,
+ "ece_gbm": 0.009292349470586707,
+ "logloss_gbm": 0.13874650961568966,
+ "auc_logreg": 0.9659587837473964,
+ "iters": [
+  116,
+  96,
+  94,
+  94,
+  93
+ ],
+ "n_features": 22,
+ "label_noise": 0.03,
+ "bot_share": 0.4068,
+ "operating_point": {
+  "threshold": 0.021553071500387128,
+  "human_verify_rate": 0.95,
+  "bot_block_rate": 0.9972140281874795,
+  "obvious_bot_block_rate": 1.0,
+  "stealth_bot_block_rate": 1.0
+ },
+ "segment_vs_human_auc": {
+  "obvious_bot": {
+   "n": 7800,
+   "auc": 0.9212510683760684
+  },
+  "stealth_bot": {
+   "n": 4200,
+   "auc": 0.8235008582502767
+  }
+ },
+ "importance": {
+  "time_since_first_s": 198233.2561751604,
+  "mouse_entropy": 39843.30846607685,
+  "interclick_cv": 23393.11406391859,
+  "fp_reuse": 4060.745557963848,
+  "ip_reuse": 2195.511184692383,
+  "actions_per_min": 2018.2882744669914,
+  "session_len_s": 1123.3736890554428,
+  "dwell_s": 918.7729090452194,
+  "scroll_depth": 866.2366250157356,
+  "n_mouse": 731.7116261720657,
+  "hour_sin": 564.1697023510933,
+  "hour_cos": 360.1671725511551,
+  "n_clicks": 340.9946753978729,
+  "pages_per_session": 242.52210515737534,
+  "referrer_missing": 177.78676056861877
+ },
+ "parity_max_abs_diff": 2.220446049250313e-16,
+ "n_trees": 94,
+ "size_bytes": 127676,
+ "examples": {
+  "human": {
+   "dwell_s": 7.39650002347096,
+   "n_clicks": 4.0,
+   "n_mouse": 38.0,
+   "n_keys": 0.0,
+   "scroll_depth": 0.6254273812377503,
+   "actions_per_min": 6.770442857811404,
+   "pages_per_session": 1.0,
+   "time_since_first_s": 9722.252023921394,
+   "honeypot": 0.0,
+   "headless_ua": 0.0,
+   "webdriver": 0.0,
+   "ua_old": 0.0,
+   "referrer_missing": 0.0,
+   "is_mobile": 0.0,
+   "ip_reuse": 1.0,
+   "fp_reuse": 3.0,
+   "interclick_cv": 0.41257443590035636,
+   "mouse_entropy": 0.6604887908290654,
+   "hour_sin": 0.49999999999999994,
+   "hour_cos": 0.8660254037844387,
+   "session_len_s": 17.72409907596368,
+   "js_ok": 1.0,
+   "_score": 0.026763533029719865
+  },
+  "obvious_bot": {
+   "dwell_s": 1.7023470175386213,
+   "n_clicks": 0.0,
+   "n_mouse": 0.0,
+   "n_keys": 0.0,
+   "scroll_depth": 0.0894090093283437,
+   "actions_per_min": 79.82548589013022,
+   "pages_per_session": 24.0,
+   "time_since_first_s": 13.578247298949169,
+   "honeypot": 0.0,
+   "headless_ua": 1.0,
+   "webdriver": 0.0,
+   "ua_old": 0.0,
+   "referrer_missing": 1.0,
+   "is_mobile": 1.0,
+   "ip_reuse": 11.0,
+   "fp_reuse": 12.0,
+   "interclick_cv": 0.19701187601665196,
+   "mouse_entropy": 0.002837522006507942,
+   "hour_sin": -0.8660254037844384,
+   "hour_cos": -0.5000000000000004,
+   "session_len_s": 3.4693724895591624,
+   "js_ok": 0.0,
+   "_score": 0.9719847763058536
+  },
+  "stealth_bot": {
+   "dwell_s": 6.875956614167018,
+   "n_clicks": 2.0,
+   "n_mouse": 234.0,
+   "n_keys": 1.0,
+   "scroll_depth": 0.557015990232901,
+   "actions_per_min": 59.689625661247135,
+   "pages_per_session": 1.0,
+   "time_since_first_s": 76.14632939392732,
+   "honeypot": 0.0,
+   "headless_ua": 0.0,
+   "webdriver": 0.0,
+   "ua_old": 0.0,
+   "referrer_missing": 1.0,
+   "is_mobile": 1.0,
+   "ip_reuse": 4.0,
+   "fp_reuse": 0.0,
+   "interclick_cv": 0.4666581805632101,
+   "mouse_entropy": 0.6137490149086022,
+   "hour_sin": 0.9659258262890683,
+   "hour_cos": -0.25881904510252063,
+   "session_len_s": 9.029655069887562,
+   "js_ok": 1.0,
+   "_score": 0.957796505191452
+  }
+ },
+ "oof_auc_by_segment": {
+  "obvious_bot": {
+   "n": 7800,
+   "auc": 0.9212510683760684
+  },
+  "stealth_bot": {
+   "n": 4200,
+   "auc": 0.8235008582502767
+  }
+ }
+}

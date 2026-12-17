@@ -3,7 +3,9 @@ dist
 *.parquet
 *.pt
 *.zip
-data/
-outputs/
-ref/
-demo_assets/
+/data/
+/outputs/
+/ref/
+/demo_assets/
+!docs/data/
+!web_src/public/data/
