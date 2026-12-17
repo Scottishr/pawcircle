@@ -110,7 +110,7 @@ export default function Economics() {
         <div className="stat kpi-ink">
           <div className="stat-v">{Math.round(calc.costShare * 100)}%</div>
           <div className="stat-l">operating cost as share of funds raised</div>
-          <div className="stat-h">RM {rm(calc.opex)} cost vs {rm(calc.net)} raised at {visitors.toLocaleString()} visitors; break-even ≈ {calc.beVisitors.toLocaleString()} visitors/month</div>
+          <div className="stat-h">{rm(calc.opex)} cost vs {rm(calc.net)} raised at {visitors.toLocaleString()} visitors; break-even ≈ {calc.beVisitors.toLocaleString()} visitors/month</div>
         </div>
       </div>
 
@@ -163,7 +163,7 @@ export default function Economics() {
           <div className="kv"><span>Monthly operating cost (hosting + admin)</span><b>− {rm(calc.opex)}</b></div>
           <div className="kv"><span>Monthly platform P&amp;L</span><b className={calc.pnl < 0 ? "neg" : ""}>{calc.pnl < 0 ? "− " : ""}{rm(Math.abs(calc.pnl))}</b></div>
           <p className="small muted">
-            Break-even needs platform revenue of RM {rm(calc.opex)} a month. At RM {revPerVisitor.toFixed(3)} per visitor (default: 1% buy a RM 15 portrait at a 10% take plus a 20% sponsor take), that is about <b>{calc.beVisitors.toLocaleString()}</b> visitors a month. A 50% portrait take lowers it to about 5,000. The demo itself costs nothing beyond the public GitHub Pages site, whose terms do not allow running an online business.
+            Break-even needs platform revenue of {rm(calc.opex)} a month. At RM {revPerVisitor.toFixed(3)} per visitor (default: 1% buy a RM 15 portrait at a 10% take plus a 20% sponsor take), that is about <b>{calc.beVisitors.toLocaleString()}</b> visitors a month. A 50% portrait take lowers it to about 5,000. The demo itself costs nothing beyond the public GitHub Pages site, whose terms do not allow running an online business.
           </p>
         </div>
 
