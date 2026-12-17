@@ -62,10 +62,10 @@ export default function Economics() {
   const precTop10 = pick(e, "ranking_backtest.urgency_model.precision_long_stay_top10pct", 0.815);
 
   const [visitors, setVisitors] = useState(1000);
-  const [conv, setConv] = useState(2.0);
+  const [conv, setConv] = useState(1.6);
   const [gift, setGift] = useState(25);
-  const [share, setShare] = useState(6);
-  const [botBlock, setBotBlock] = useState(60);
+  const [share, setShare] = useState(5);
+  const [botBlock, setBotBlock] = useState(0);
   const [hosting, setHosting] = useState(220);
   const [admin, setAdmin] = useState(200);
   const [revPerVisitor, setRevPerVisitor] = useState(0.02);
@@ -147,7 +147,7 @@ export default function Economics() {
             <label className="fld">Visit-to-gift conversion (%)<input className="in" type="number" step="0.1" min={0} value={conv} onChange={(ev) => setConv(Math.max(0, Number(ev.target.value) || 0))} /></label>
             <label className="fld">Median gift (RM)<input className="in" type="number" min={1} value={gift} onChange={(ev) => setGift(Math.max(1, Number(ev.target.value) || 1))} /></label>
             <label className="fld">Share rate (%)<input className="in" type="number" step="0.5" min={0} value={share} onChange={(ev) => setShare(Math.max(0, Number(ev.target.value) || 0))} /></label>
-            <label className="fld">Bots blocked (%)<input className="in" type="number" min={0} max={100} value={botBlock} onChange={(ev) => setBotBlock(Math.min(100, Math.max(0, Number(ev.target.value) || 0)))} /></label>
+            <label className="fld">Bot share removed from matches (%)<input className="in" type="number" min={0} max={100} value={botBlock} onChange={(ev) => setBotBlock(Math.min(100, Math.max(0, Number(ev.target.value) || 0)))} /></label>
             <label className="fld">Monthly hosting budget (RM)<input className="in" type="number" min={0} value={hosting} onChange={(ev) => setHosting(Math.max(0, Number(ev.target.value) || 0))} /></label>
             <label className="fld">Admin and payout fees (RM)<input className="in" type="number" min={0} value={admin} onChange={(ev) => setAdmin(Math.max(0, Number(ev.target.value) || 0))} /></label>
             <label className="fld">Platform revenue per visitor (RM)<input className="in" type="number" step="0.005" min={0} value={revPerVisitor} onChange={(ev) => setRevPerVisitor(Math.max(0, Number(ev.target.value) || 0))} /></label>
