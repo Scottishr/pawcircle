@@ -10,7 +10,7 @@ export const FLAGS = ["Focus", "Eyes", "Face", "Near", "Action", "Accessory", "G
 
 export function appealStatus() { return { ready: !!session, error: loadErr }; }
 
-export async function loadAppeal(url = "./models/appeal_int8.onnx"): Promise<boolean> {
+export async function loadAppeal(url = "./models/appeal_fp32.onnx"): Promise<boolean> {
   if (session) return true;
   try {
     session = await ort.InferenceSession.create(url, { executionProviders: ["wasm"] });

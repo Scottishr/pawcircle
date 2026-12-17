@@ -17,16 +17,18 @@ export default function Method() {
     ["Urgency — long-stay ECE (calibration)", dep.ece_long_stay, 0.018],
     ["Urgency — quadratic weighted kappa (5-class)", dep.qwk_argmax ?? dep.qwk, 0.338],
     ["Urgency — ablation with Google Vision features", all.auc_long_stay_ge3m ?? all.auc_long_stay, 0.707],
-    ["Appeal — PawScore RMSE (EfficientNet-B0, 5-fold OOF)", ap.cnn_efficientnet_b0, 17.600],
-    ["Appeal — Spearman correlation with Pawpularity", ap.cnn_oof_spearman, 0.620],
-    ["Appeal — ONNX int8 vs fp32 max abs diff", ver.max_abs_diff ?? ver.parity_max_abs_diff, 0.010],
+    ["Appeal — PawScore RMSE (EfficientNet-B0, 5-fold OOF)", ap.cnn_efficientnet_b0, 19.264],
+    ["Appeal — Pearson correlation with Pawpularity", ap.cnn_oof_pearson, 0.383],
+    ["Appeal — Spearman correlation with Pawpularity", ap.cnn_oof_spearman, 0.331],
+    ["Appeal — ONNX fp32 vs PyTorch max abs diff", ver.fp32_vs_torch_max_abs, 0.00004],
     ["Bot filter — overall AUC (synthetic, 5-fold OOF)", bot.auc_gbm, 0.967],
     ["Bot filter — stealth bot vs human AUC", pick(bot, "segment_vs_human_auc.stealth_bot.auc", null), 0.824],
   ];
 
   const fmtNum = (v: any, fb: number) => {
     const num = typeof v === "number" && Number.isFinite(v) ? v : fb;
-    return num >= 10 ? num.toFixed(1) : num.toFixed(3);
+    if (num > 0 && num < 0.001) return num.toExponential(1);
+    return num >= 10 ? num.toFixed(2) : num.toFixed(3);
   };
 
   return (
@@ -51,7 +53,7 @@ export default function Method() {
           <dl className="spec-list">
             <div><dt>Target</dt><dd>Dual-head EfficientNet-B0 on 9,912 Pawpularity photos: Head 1 predicts 0–100 score; Head 2 predicts 12 composition flags for photo coaching.</dd></div>
             <div><dt>Validation</dt><dd>5-fold cross-validation at 224 px (7 epochs per fold), benchmarked against mean, ridge-on-flags, and 46-feature classical GBM baselines.</dd></div>
-            <div><dt>Runtime</dt><dd>Exported to ONNX static QDQ int8 (200-image calibration) running in onnxruntime-web WASM with a fast canvas heuristic fallback while loading.</dd></div>
+            <div><dt>Runtime</dt><dd>Exported to ONNX fp32 (15.3 MB, 4.0e-5 PyTorch parity, 10.8 ms CPU) in onnxruntime-web WASM; static QDQ int8 degraded depthwise convs and ran 4× slower, so fp32 is deployed.</dd></div>
           </dl>
         </div>
 

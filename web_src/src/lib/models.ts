@@ -16,7 +16,7 @@ export const loadUrgencyMetrics = () => loadJson<any>("./data/urgency_metrics.js
 
 export async function ensureAppeal(): Promise<boolean> {
   if (appealStatus().ready) return true;
-  return loadAppeal("./models/appeal_int8.onnx");
+  return loadAppeal("./models/appeal_fp32.onnx");
 }
 
 export function imgEl(src: string): Promise<HTMLImageElement> {

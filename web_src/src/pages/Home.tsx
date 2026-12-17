@@ -32,11 +32,11 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setShown(true);
+          requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)));
           io.disconnect();
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 90px 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
