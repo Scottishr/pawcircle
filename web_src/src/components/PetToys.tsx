@@ -77,7 +77,6 @@ export function BoneButton({
     <>
       <span className="bone-knobs left" aria-hidden="true" />
       <span className="bone-core">
-        <span className="bone-ic"><BoneSvg size={18} /></span>
         <span>{children}</span>
       </span>
       <span className="bone-knobs right" aria-hidden="true" />

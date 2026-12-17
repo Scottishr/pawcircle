@@ -1853,3 +1853,131 @@ textarea.in { resize: vertical; }
   .nav-cta { display: none; }
   .closing-band { padding: 30px 24px; }
 }
+
+/* ===== v9: Hero Breathing Room + Redesigned Boutique Shelter Care Packs ===== */
+.hero-cinema { min-height: 570px; }
+.hero-cinema-in { padding: 60px 0 54px; }
+.proof-card {
+  min-width: 210px;
+  max-width: 235px;
+  min-height: 92px;
+  justify-content: center;
+}
+
+.care-band {
+  margin-top: 84px;
+  padding: 72px 0;
+  background: var(--surface-warm);
+  border-top: 1px solid rgba(29, 29, 31, 0.06);
+  border-bottom: 1px solid rgba(29, 29, 31, 0.06);
+}
+.care-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.care-head h2 { margin: 0 0 8px; }
+.care-head p { margin: 0; max-width: 52ch; font-size: 0.96rem; }
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.care-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(29, 29, 31, 0.08);
+  border-radius: 22px;
+  padding: 22px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.06);
+  transition: transform 420ms var(--ease-out), box-shadow 420ms var(--ease-out), border-color 300ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .care-card:hover {
+    transform: translate3d(0, -6px, 0);
+    box-shadow: 0 22px 44px -18px rgba(29, 29, 31, 0.16);
+    border-color: rgba(29, 29, 31, 0.16);
+    color: var(--ink);
+  }
+  .care-card:hover .care-art { transform: translate3d(0, -3px, 0) scale(1.05); }
+  .care-card:hover .care-go { transform: translate3d(4px, 0, 0); }
+}
+.care-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.care-art {
+  flex-shrink: 0;
+  transition: transform 420ms var(--ease-out);
+}
+.care-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.cp-coral .care-tag { background: #fff0ec; color: #c93b1f; }
+.cp-teal  .care-tag { background: #e6f6f4; color: #0f766e; }
+.cp-amber .care-tag { background: #fef6e4; color: #b45309; }
+.cp-slate .care-tag { background: #eef2f6; color: #334155; }
+
+.care-body { flex: 1; }
+.care-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.care-title-row h3 {
+  font-size: 1.12rem;
+  margin: 0;
+}
+.care-price {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.care-body p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+.care-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.care-go { transition: transform 320ms var(--ease-out); color: var(--accent); }
+
+@media (max-width: 1020px) {
+  .care-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 580px) {
+  .care-grid { grid-template-columns: 1fr; }
+  .care-band { padding: 48px 0; }
+}

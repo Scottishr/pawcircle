@@ -9,7 +9,6 @@ import { evaluateTrust } from "../ml/bot";
 import { useSession } from "../lib/useSession";
 import { addVerifiedAction, matchTotal } from "../lib/store";
 
-/** Pick a fresh pet on every page refresh so scrolling always reveals someone new */
 function nextRefreshPetIndex(): number {
   try {
     const key = "pawcircle_home_pet_idx";
@@ -22,7 +21,6 @@ function nextRefreshPetIndex(): number {
   }
 }
 
-/** Smooth scroll-reveal pop-out wrapper */
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [shown, setShown] = useState(false);
@@ -52,21 +50,92 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
 }
 
 const CARE_PACKS = [
-  { name: "Warm Bowl", price: "RM 10", sub: "Three days of shelter meals", bg: "pack-peach", icon: "bowl" },
-  { name: "Full Week", price: "RM 25", sub: "Food, clean bedding and daily care", bg: "pack-mint", icon: "heart" },
-  { name: "Vet Check", price: "RM 50", sub: "Vaccines and a routine health visit", bg: "pack-sun", icon: "cross" },
-  { name: "Portrait Print", price: "RM 15", sub: "Collector card with 10% shared", bg: "pack-sky", icon: "frame" },
+  {
+    name: "Warm Bowl",
+    price: "RM 10",
+    tag: "3 days of meals",
+    desc: "Fresh kibble and wet food for a waiting dog or cat.",
+    tone: "cp-coral",
+    icon: "bowl",
+  },
+  {
+    name: "Full Week",
+    price: "RM 25",
+    tag: "7 days full care",
+    desc: "Meals, clean bedding and daily kennel upkeep.",
+    tone: "cp-teal",
+    icon: "bed",
+  },
+  {
+    name: "Vet Check",
+    price: "RM 50",
+    tag: "Health & vaccines",
+    desc: "Routine clinic exam, deworming and core shots.",
+    tone: "cp-amber",
+    icon: "vet",
+  },
+  {
+    name: "Portrait Print",
+    price: "RM 15",
+    tag: "10% to PetFinder.my",
+    desc: "Collectible high-res pet card in four studio themes.",
+    tone: "cp-slate",
+    icon: "frame",
+  },
 ];
 
-function PackIcon({ kind }: { kind: string }) {
-  const p = { width: 26, height: 26, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.85, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
-  if (kind === "bowl") return <svg {...p}><path d="M4 13h16l-1.5 6h-13L4 13z" /><path d="M8 9c0-1.5 1-2.5 2-2.5M12 8.5c0-1.5 1-2.5 2-2.5" /></svg>;
-  if (kind === "heart") return <svg {...p}><path d="M12 20s-7-4.4-9-8.8C1.5 8 4 5 7.4 5c2 0 3.5 1.1 4.6 2.6C13.1 6.1 14.6 5 16.6 5 20 5 22.5 8 21 11.2 19 15.6 12 20 12 20z" /></svg>;
-  if (kind === "cross") return <svg {...p}><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8v8M8 12h8" /></svg>;
-  return <svg {...p}><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="1.6" /><path d="M21 16l-5-5-6 6" /></svg>;
+/** Bespoke multi-tone custom SVG boutique illustrations (zero generic icon packs) */
+function CareArt({ kind }: { kind: string }) {
+  if (kind === "bowl") {
+    return (
+      <svg className="care-art" viewBox="0 0 64 64" width="56" height="56" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="18" fill="#FFF0EC" />
+        <path d="M16 35h32l-3.2 13.5a3 3 0 0 1-2.9 2.3H22.1a3 3 0 0 1-2.9-2.3L16 35z" fill="#E54D2E" />
+        <path d="M14 35a2 2 0 0 1 2-2h32a2 2 0 0 1 2 2v1.5H14V35z" fill="#C93B1F" />
+        <circle cx="24" cy="31" r="3.2" fill="#B45309" />
+        <circle cx="31" cy="29.5" r="3.5" fill="#92400E" />
+        <circle cx="38.5" cy="31" r="3.2" fill="#B45309" />
+        <path className="art-steam" d="M26 22c0-2.5 2-3.5 2-6M34 21c0-2.5 2-3.5 2-6M41 23c0-2 1.8-3 1.8-5" stroke="#E54D2E" strokeWidth="2.2" strokeLinecap="round" opacity="0.65" />
+      </svg>
+    );
+  }
+  if (kind === "bed") {
+    return (
+      <svg className="care-art" viewBox="0 0 64 64" width="56" height="56" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="18" fill="#E6F6F4" />
+        <rect x="11" y="29" width="42" height="20" rx="10" fill="#0F766E" />
+        <rect x="17" y="33" width="30" height="12" rx="6" fill="#5EEAD4" />
+        <path className="art-pulse" d="M32 41.5s-6.5-4-8.2-7.8c-1.1-2.5.6-5.2 3.3-5.2 1.5 0 2.9.8 3.7 2 .8-1.2 2.2-2 3.7-2 2.7 0 4.4 2.7 3.3 5.2-1.7 3.8-8.2 7.8-8.2 7.8z" fill="#FFFFFF" />
+        <circle cx="48" cy="20" r="3" fill="#0F766E" opacity="0.25" />
+        <circle cx="18" cy="21" r="2.2" fill="#0F766E" opacity="0.2" />
+      </svg>
+    );
+  }
+  if (kind === "vet") {
+    return (
+      <svg className="care-art" viewBox="0 0 64 64" width="56" height="56" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="18" fill="#FEF6E4" />
+        <rect x="14" y="20" width="36" height="28" rx="7" fill="#D97706" />
+        <path d="M25 20v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" stroke="#92400E" strokeWidth="3" strokeLinecap="round" />
+        <rect x="29.5" y="26.5" width="5" height="15" rx="2.5" fill="#FFFBEB" />
+        <rect x="24.5" y="31.5" width="15" height="5" rx="2.5" fill="#FFFBEB" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="care-art" viewBox="0 0 64 64" width="56" height="56" fill="none" aria-hidden="true">
+      <rect width="64" height="64" rx="18" fill="#EEF2F6" />
+      <rect x="15" y="13" width="34" height="38" rx="6" fill="#1D1D1F" />
+      <rect x="19" y="17" width="26" height="22" rx="3" fill="#FDE68A" />
+      <circle cx="32" cy="29" r="5.5" fill="#E54D2E" />
+      <circle cx="26.5" cy="23.5" r="2.2" fill="#1D1D1F" />
+      <circle cx="32" cy="21.5" r="2.2" fill="#1D1D1F" />
+      <circle cx="37.5" cy="23.5" r="2.2" fill="#1D1D1F" />
+      <rect x="21" y="43" width="14" height="3" rx="1.5" fill="#FFFFFF" opacity="0.85" />
+    </svg>
+  );
 }
 
-/** Organic interactive toy integrated right inside the pet showcase */
 function InlinePetToy({ species, name, onPlay }: { species: "dog" | "cat"; name: string; onPlay: () => void }) {
   const [pos, setPos] = useState({ x: 0, rot: 0 });
   const [plays, setPlays] = useState(0);
@@ -137,7 +206,7 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Full-Bleed Cinematic Hero — crisp human copy, unified CTA, bright golden-hour dogs */}
+      {/* 1. Full-Bleed Cinematic Hero */}
       <section className="hero-cinema">
         <img src="./brand/hero_bg.jpg" alt="Two rescue dogs resting in warm morning sunlight" className="hero-bg-img" />
         <div className="hero-scrim" aria-hidden="true" />
@@ -159,17 +228,17 @@ export default function Home() {
           <div className="hero-proof anim-in anim-d1">
             <div className="proof-card">
               <b>92%</b>
-              <span>of backtest budget reaches long-stay pets</span>
+              <span>backtest budget reaches long-stay pets</span>
             </div>
             <div className="proof-card">
               <b>14,993</b>
-              <span>shelter profiles trained on-device</span>
+              <span>profiles trained on-device</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Massive Full-Screen Refresh-Rotating Pet Showcase (Dog/Cat fills almost the whole screen) */}
+      {/* 2. Massive Full-Screen Refresh-Rotating Pet Showcase */}
       <section className="wrap showcase-sec">
         <Reveal>
           <div className="pet-stage-full">
@@ -211,32 +280,49 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* 3. Colourful Pet-Store Care Packs */}
-      <section className="wrap store-sec">
-        <Reveal>
-          <div className="row-between" style={{ marginBottom: 28 }}>
-            <div>
-              <div className="kicker">Shelter care packs</div>
-              <h2 style={{ margin: 0 }}>Send a care pack to a waiting shelter</h2>
+      {/* 3. Redesigned Boutique Shelter Care Packs Showcase */}
+      <section className="care-band">
+        <div className="wrap">
+          <Reveal>
+            <div className="care-head">
+              <div>
+                <div className="kicker">Shelter care packs</div>
+                <h2>Send a care pack to a waiting shelter</h2>
+                <p className="muted">Choose a direct pack for {pet.name} or any waiting pet. Every receipt shows the exact payment fee before you confirm.</p>
+              </div>
+              <Link to="/pets" className="text-cta">Browse all 12 pets</Link>
             </div>
-            <Link to="/pets" className="text-cta">Browse all 12 pets</Link>
+          </Reveal>
+
+          <div className="care-grid">
+            {CARE_PACKS.map((pk, i) => (
+              <Reveal key={pk.name} delay={i * 120}>
+                <Link to={"/pet/" + pet.id} className={"care-card " + pk.tone}>
+                  <div className="care-card-top">
+                    <CareArt kind={pk.icon} />
+                    <span className="care-tag">{pk.tag}</span>
+                  </div>
+                  <div className="care-body">
+                    <div className="care-title-row">
+                      <h3>{pk.name}</h3>
+                      <b className="care-price">{pk.price}</b>
+                    </div>
+                    <p>{pk.desc}</p>
+                  </div>
+                  <div className="care-foot">
+                    <span>Sponsor for {pet.name}</span>
+                    <svg className="care-go" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
           </div>
-        </Reveal>
-        <div className="store-grid">
-          {CARE_PACKS.map((pk, i) => (
-            <Reveal key={pk.name} delay={i * 120}>
-              <Link to={"/pet/" + pet.id} className={"pack-tile " + pk.bg}>
-                <div className="pack-ic"><PackIcon kind={pk.icon} /></div>
-                <div className="pack-price">{pk.price}</div>
-                <div className="pack-name">{pk.name}</div>
-                <div className="pack-sub">{pk.sub}</div>
-              </Link>
-            </Reveal>
-          ))}
         </div>
       </section>
 
-      {/* 4. Warm Human Closing Band (Zero enterprise KPI clutter) */}
+      {/* 4. Warm Human Closing Band */}
       <section className="wrap closing-sec">
         <Reveal>
           <div className="closing-band">
