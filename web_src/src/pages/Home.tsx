@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Stat, Chip, rm } from "../components/ui";
+import { BoneButton, CatToyButton, PetPlayBar } from "../components/PetToys";
 import { useStats, pick } from "../lib/stats";
 import { DEMO_PETS } from "../data/pets";
 import { ensureDemoPet } from "../lib/scoring";
@@ -47,35 +48,41 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero-open wrap">
-        <div className="hero-head anim-in">
-          <h1>Sponsor the wait.<br /><span>Verify the love.</span></h1>
-          <p className="lead">Three on-device AI models spot which Malaysian shelter pets will wait longest, coach rescuers on better photos, and turn verified shares into real sponsor funding — at $0 inference cost.</p>
-          <div className="row">
-            <Link to="/pets" className="btn coral">Meet waiting pets <span className="arr">→</span></Link>
-            <Link to="/studio" className="btn ghost">Score a listing</Link>
-            <Link to="/sponsors" className="btn ghost">Watch bot raid</Link>
+      <section className="hero-cinema">
+        <img src="./brand/hero_bg.jpg" alt="Happy rescue dogs in warm golden-hour sunlight" className="hero-bg-img" />
+        <div className="hero-scrim" aria-hidden="true" />
+        <div className="wrap hero-cinema-in">
+          <div className="hero-copy anim-in">
+            <div className="hero-pill">
+              <span className="hero-pill-dot" />
+              <span>On-device rescue AI · $0 inference · Built by Scarttish</span>
+            </div>
+            <h1>Sponsor the wait.<br /><span>Verify the love.</span></h1>
+            <p className="hero-lead">Three on-device AI models spot which Malaysian shelter pets will wait longest, coach rescuers on better photos, and turn verified shares into real sponsor funding.</p>
+            <div className="hero-ctas">
+              <BoneButton to="/pets">Meet waiting pets <span className="arr">→</span></BoneButton>
+              <CatToyButton to="/studio">Score a listing</CatToyButton>
+              <Link to="/sponsors" className="btn glass">Watch bot raid <span className="arr">→</span></Link>
+            </div>
+          </div>
+
+          <div className="hero-badges anim-in anim-d1">
+            <div className="hero-glass-stat">
+              <span>PawScore CNN</span>
+              <b>78 / 100</b>
+            </div>
+            <div className="hero-glass-stat">
+              <span>Long-stay priority</span>
+              <b className="coral-t">92% funded</b>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div className="gallery-stage anim-in anim-d1">
-          <figure className="stage-photo">
-            <img src="./pets/cat_fold_1.jpg" alt="Demo shelter cat" />
-            <figcaption className="stage-cap">
-              <span>PawScore photo appeal · on-device CNN</span>
-              <b>78 / 100</b>
-            </figcaption>
-          </figure>
-          <figure className="stage-photo">
-            <img src="./pets/dog_mix_2.jpg" alt="Demo shelter dog" />
-            <figcaption className="stage-cap">
-              <span>Long-stay risk (90+ days) · care goal RM 240</span>
-              <b className="hi">64% risk</b>
-            </figcaption>
-          </figure>
-        </div>
+      <section className="wrap" style={{ marginTop: 28 }}>
+        <PetPlayBar />
 
-        <div className="spot-band anim-in anim-d2">
+        <div className="spot-band anim-in anim-d2" style={{ marginTop: 20 }}>
           <div className="spot-avatar">
             <img src={pet.img} alt={pet.name} />
           </div>
@@ -90,9 +97,9 @@ export default function Home() {
             {cheerMsg && <div className={"spot-status" + (cheerMsg.ok ? "" : " bad")}>{cheerMsg.text}</div>}
           </div>
           <div className="spot-actions">
-            <button className="btn coral" onClick={sendCheer} disabled={busy}>
-              {busy ? "Verifying session…" : "Send verified cheer (+RM 0.50)"}
-            </button>
+            <BoneButton onClick={sendCheer} className="sm-bone">
+              {busy ? "Verifying…" : "Cheer (+RM 0.50)"}
+            </BoneButton>
             <div className="row">
               <Link to={"/pet/" + pet.id} className="small" style={{ fontWeight: 600 }}>Sponsor meals <span className="arr">→</span></Link>
               <button className="btn ghost sm" onClick={() => { setCheerMsg(null); setIdx((i) => (i + 1) % SPOTLIGHT.length); }}>Next pet</button>
