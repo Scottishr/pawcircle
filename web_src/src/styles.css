@@ -1658,7 +1658,7 @@ textarea.in { resize: vertical; }
 }
 .hero-cinema-in {
   padding: 84px 0 72px;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 .hero-eyebrow {
   font-size: 0.78rem;
