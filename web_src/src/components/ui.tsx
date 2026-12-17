@@ -61,8 +61,8 @@ export function Stat({ label, value, hint, tone }: { label: string; value: React
   );
 }
 
-export function Gauge({ value, label, sub, tone }: { value: number; label: string; sub?: string; tone: "teal" | "coral" | "sun" }) {
-  const v = Math.max(0, Math.min(1, value));
+export function Gauge({ value, label, sub, tone }: { value: number | null; label: string; sub?: string; tone: "teal" | "coral" | "sun" }) {
+  const v = value == null ? 0 : Math.max(0, Math.min(1, value));
   const r = 52, c = 2 * Math.PI * r;
   return (
     <div className="gauge">
@@ -71,7 +71,7 @@ export function Gauge({ value, label, sub, tone }: { value: number; label: strin
         <circle cx="60" cy="60" r={r} fill="none" stroke={`var(--${tone})`} strokeWidth="12" strokeLinecap="round"
           strokeDasharray={`${c * v} ${c}`} transform="rotate(-90 60 60)" />
       </svg>
-      <div className="gauge-c"><b>{Math.round(v * 100)}%</b><span>{sub}</span></div>
+      <div className="gauge-c"><b>{value == null ? "—" : Math.round(v * 100) + "%"}</b><span>{value == null ? "loading" : sub}</span></div>
       <div className="gauge-l">{label}</div>
     </div>
   );

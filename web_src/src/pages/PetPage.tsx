@@ -64,7 +64,7 @@ export default function PetPage() {
             <div className="gauges">
               <Gauge value={s.longStayProb} tone={s.longStayProb >= 0.6 ? "coral" : s.longStayProb >= 0.45 ? "sun" : "teal"} sub="risk" label="Long stay ≥ 3 months" />
               <Gauge value={s.p100} tone="sun" sub="risk" label="No adoption after 100 days" />
-              <Gauge value={(s.appeal ?? 0) / 100} tone="teal" sub="score" label="Photo appeal" />
+              <Gauge value={s.appeal == null ? null : s.appeal / 100} tone="teal" sub="score" label="Photo appeal" />
             </div>
             <div className="kv"><span>Estimated wait if adopted at all</span><b>{Math.round(s.expWaitDays)} days</b></div>
             <div className="kv"><span>Funding priority</span><b>{pct(s.priority)}</b></div>

@@ -49,7 +49,7 @@ export default function Pets() {
       <div className="grid">
         {DEMO_PETS.filter((p) => filter === "all" || p.species === filter).map((d) => {
           const s = scores[d.id]; const p = getPet(d.id);
-          const raised = p?.raisedRm ?? 0; const goal = p?.goalRm ?? careGoal(s.expWaitDays, d.input.quantity); const match = matchTotal(d.id);
+          const raised = p?.raisedRm ?? 0; const goal = p?.goalRm ?? careGoal(s?.expWaitDays ?? 60, d.input.quantity); const match = matchTotal(d.id);
           return (
             <Link key={d.id} to={"/pet/" + d.id} className="petcard" onClick={() => setTick((t) => t + 1)}>
               <div className="ph-img"><img src={d.img} alt={d.name} loading="lazy" />
