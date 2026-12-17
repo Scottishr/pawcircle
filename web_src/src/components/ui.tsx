@@ -44,7 +44,7 @@ export function Footer() {
         </div>
         <div className="foot-col">
           <b>Data & licences</b>
-          <p className="muted small">Trained on PetFinder.my Adoption Prediction & Pawpularity starter data (competition use only). Demo photos: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/" target="_blank" rel="noreferrer">Oxford-IIIT Pet</a>, Parkhi et al. 2012, CC BY-SA 4.0. Code MIT. Icons: none.</p>
+          <p className="muted small">Trained on PetFinder.my Adoption Prediction & Pawpularity starter data (competition use only). Demo photos: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/" target="_blank" rel="noreferrer">Oxford-IIIT Pet</a>, Parkhi et al. 2012, CC BY-SA 4.0. Code MIT.</p>
         </div>
       </div>
     </footer>
@@ -62,14 +62,22 @@ export function Stat({ label, value, hint, tone }: { label: string; value: React
 }
 
 export function Gauge({ value, label, sub, tone }: { value: number | null; label: string; sub?: string; tone: "teal" | "coral" | "sun" }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, [value]);
   const v = value == null ? 0 : Math.max(0, Math.min(1, value));
   const r = 52, c = 2 * Math.PI * r;
   return (
     <div className="gauge">
       <svg viewBox="0 0 120 120" width="128" height="128">
-        <circle cx="60" cy="60" r={r} fill="none" stroke="#e9e0cf" strokeWidth="12" />
-        <circle cx="60" cy="60" r={r} fill="none" stroke={`var(--${tone})`} strokeWidth="12" strokeLinecap="round"
-          strokeDasharray={`${c * v} ${c}`} transform="rotate(-90 60 60)" />
+        <circle cx="60" cy="60" r={r} fill="none" stroke="#ece4d5" strokeWidth="12" />
+        <circle
+          className="arc"
+          cx="60" cy="60" r={r} fill="none" stroke={`var(--${tone})`} strokeWidth="12" strokeLinecap="round"
+          strokeDasharray={`${mounted ? c * v : 0} ${c}`} transform="rotate(-90 60 60)"
+        />
       </svg>
       <div className="gauge-c"><b>{value == null ? "—" : Math.round(v * 100) + "%"}</b><span>{value == null ? "loading" : sub}</span></div>
       <div className="gauge-l">{label}</div>
@@ -81,7 +89,7 @@ export function Bar({ frac, tone = "teal" }: { frac: number; tone?: "teal" | "co
   return <div className="bar"><div className={"bar-fill " + tone} style={{ width: `${Math.max(0, Math.min(1, frac)) * 100}%` }} /></div>;
 }
 
-export function Chip({ children, tone = "grey" }: { children: ReactNode; tone?: "grey" | "teal" | "coral" | "sun" }) {
+export function Chip({ children, tone = "grey" }: { children: ReactNode; tone?: "grey" | "teal" | "coral" | "sun" | "berry" }) {
   return <span className={"chip " + tone}>{children}</span>;
 }
 
@@ -116,5 +124,5 @@ export function Page({ title, kicker, lead, children }: { title: string; kicker?
   );
 }
 
-export const rm = (n: number) => "RM " + (Math.abs(n) < 10 && n !== 0 ? n.toFixed(2).replace(/0+$/, "").replace(/\.$/, "") : Math.round(n).toLocaleString("en-MY"));
+export const rm = (n: number) => "RM " + (Math.abs(n) < 100 && Math.abs(n % 1) > 0.001 ? n.toFixed(2) : Math.round(n).toLocaleString("en-MY"));
 export const pct = (n: number, d = 0) => (n * 100).toFixed(d) + "%";

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Bar, Chip, Gauge, Modal, rm, pct } from "../components/ui";
+import { Celebration } from "../components/Celebration";
 import { DEMO_PETS, breedName } from "../data/pets";
 import { ensureDemoPet } from "../lib/scoring";
 import { loadBotModel } from "../lib/models";
@@ -9,9 +10,16 @@ import { evaluateTrust, type TrustResult } from "../ml/bot";
 import { photoTips } from "../ml/appeal";
 import { urgencyTier } from "../ml/urgency";
 import { addVerifiedAction, completeCheckout, getLedger, getPet, matchTotal, stripeFee, type StoredPet } from "../lib/store";
-import { renderCard, downloadCanvas, loadImage } from "../lib/sharecard";
+import { CARD_THEMES, renderCard, downloadCanvas, loadImage, type CardTheme } from "../lib/sharecard";
 
 type Mode = null | "donate" | "share" | "premium";
+
+const CARE_PACKS = [
+  { amt: 10, title: "Bowl of Kibble", days: "~2 days of meals" },
+  { amt: 25, title: "Week of Meals", days: "~4 days · most popular" },
+  { amt: 50, title: "Vet Checkup", days: "~8 days of care" },
+  { amt: 100, title: "Full Care Month", days: "~17 days of care" },
+];
 
 export default function PetPage() {
   const { id } = useParams();
@@ -19,8 +27,13 @@ export default function PetPage() {
   const [pet, setPet] = useState<StoredPet | undefined>(() => (id ? getPet(id) : undefined));
   const [err, setErr] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>(null);
+  const [burst, setBurst] = useState(0);
   const [, setTick] = useState(0);
-  const refresh = () => { if (id) setPet(getPet(id)); setTick((t) => t + 1); };
+  const refresh = (celebrate = false) => {
+    if (id) setPet(getPet(id));
+    setTick((t) => t + 1);
+    if (celebrate) setBurst((b) => b + 1);
+  };
 
   useEffect(() => {
     if (!id) return; let live = true;
@@ -37,10 +50,11 @@ export default function PetPage() {
 
   return (
     <div className="wrap page petpage">
+      <Celebration trigger={burst} />
       <div className="crumb"><Link to="/pets">← All pets</Link><span className="muted">/</span><span>{pet.shelter}</span><Chip tone="sun">demo pet</Chip></div>
       <div className="pp">
         <div className="pp-l">
-          <div className="pp-img"><img src={v.img} alt={pet.name} />{pet.premium && <span className="pbadge">Portrait unlocked</span>}</div>
+          <div className="pp-img"><img src={v.img} alt={pet.name} />{pet.premium && <span className="pbadge">Collector Portrait Unlocked</span>}</div>
           <div className="card story">
             <h2>{pet.name}</h2>
             <div className="muted small">{breedName(v.species, v.input.breed1)} · {v.input.ageMonths < 24 ? v.input.ageMonths + " months" : Math.round(v.input.ageMonths / 12) + " years"} · {v.input.gender === 1 ? "male" : "female"} · {v.rescuer}</div>
@@ -54,7 +68,7 @@ export default function PetPage() {
             {!s.flags ? <p className="muted small">Photo model is loading or unavailable in this browser (WebAssembly/ONNX). The urgency score above does not depend on it.</p> : tips.length === 0 ? <p>This photo looks strong on all measured dimensions.</p> : (
               <ul className="tips">{tips.map((t) => <li key={t.title}><b>{t.title}</b><span>{t.body}</span></li>)}</ul>
             )}
-            {s.flags && <div className="flags">{["Focus", "Eyes", "Face", "Near", "Action", "Blur", "Group", "Human"].map((f, i) => { const idx = ["Focus", "Eyes", "Face", "Near", "Action", "Blur", "Group", "Human"].indexOf(f); return <div key={f}><span>{f}</span><Bar frac={s.flags![idx]} tone={f === "Blur" || f === "Human" ? "coral" : "teal"} /></div>; })}</div>}
+            {s.flags && <div className="flags">{["Focus", "Eyes", "Face", "Near", "Action", "Blur", "Group", "Human"].map((f) => { const idx = ["Focus", "Eyes", "Face", "Near", "Action", "Blur", "Group", "Human"].indexOf(f); return <div key={f}><span>{f}</span><Bar frac={s.flags![idx]} tone={f === "Blur" || f === "Human" ? "coral" : "teal"} /></div>; })}</div>}
           </div>
         </div>
 
@@ -78,10 +92,10 @@ export default function PetPage() {
             <Bar frac={raised / Math.max(goal, 1)} />
             <div className="row-between small muted"><span>{pct(raised / Math.max(goal, 1))} funded</span><span>{pet.donors} donors · {pet.shares} shares</span></div>
             <div className="kv"><span>Sponsor match earned</span><b>{rm(match)}</b><span className="tiny muted">(RM 0.50 per verified share, cap RM 150)</span></div>
-            <div className="row wrap-row">
+            <div className="row wrap-row" style={{ marginTop: 14 }}>
               <button className="btn" onClick={() => setMode("donate")}>Donate</button>
               <button className="btn ghost" onClick={() => setMode("share")}>Verify & share</button>
-              {!pet.premium && <button className="btn ghost" onClick={() => setMode("premium")}>Portrait · RM 15</button>}
+              {!pet.premium && <button className="btn berry sm" onClick={() => setMode("premium")}>Portrait · RM 15</button>}
             </div>
             <p className="tiny muted">Stripe test mode. No real money is charged.</p>
           </div>
@@ -97,9 +111,9 @@ export default function PetPage() {
           </div>
         </aside>
       </div>
-      {mode === "donate" && <DonateModal pet={pet} onClose={() => setMode(null)} onDone={refresh} />}
-      {mode === "share" && <ShareModal pet={pet} onClose={() => setMode(null)} onDone={refresh} />}
-      {mode === "premium" && <PremiumModal pet={pet} onClose={() => setMode(null)} onDone={refresh} />}
+      {mode === "donate" && <DonateModal pet={pet} onClose={() => setMode(null)} onDone={() => refresh(true)} />}
+      {mode === "share" && <ShareModal pet={pet} onClose={() => setMode(null)} onDone={(ok) => refresh(ok)} />}
+      {mode === "premium" && <PremiumModal pet={pet} onClose={() => setMode(null)} onDone={() => refresh(true)} />}
     </div>
   );
 }
@@ -131,6 +145,7 @@ function DonateModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () => 
   const [t, setT] = useState<TrustResult | null>(null); const [busy, setBusy] = useState(false); const [done, setDone] = useState(false);
   const { tracker, check } = useTrust();
   const value = custom ? Math.max(1, Math.round(Number(custom) || 0)) : amt;
+  const daysFunded = Math.max(1, Math.round((value - stripeFee(value)) / 6));
   const submit = async () => {
     if (busy) return; setBusy(true);
     if (hp) tracker.honeypot = true;
@@ -143,20 +158,32 @@ function DonateModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () => 
   const fee = stripeFee(value);
   return (
     <Modal open onClose={onClose}>
-      <h2>Donate to {pet.name}</h2>
+      <h2>Sponsor {pet.name}'s wait</h2>
       {!done ? (
         <>
-          <div className="amt-row">{ [10, 25, 50, 100].map((a) => <button key={a} className={"btn sm" + (amt === a && !custom ? "" : " ghost")} onClick={() => { setAmt(a); setCustom(""); }}>RM {a}</button>) }<input className="in" style={{ width: 110 }} placeholder="Other" inputMode="numeric" value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, ""))} /></div>
+          <div className="packs">
+            {CARE_PACKS.map((p) => (
+              <button key={p.amt} type="button" className={"pack" + (amt === p.amt && !custom ? " on" : "")} onClick={() => { setAmt(p.amt); setCustom(""); }}>
+                <div className="pack-top"><b>{p.title}</b><span>RM {p.amt}</span></div>
+                <small>{p.days}</small>
+              </button>
+            ))}
+          </div>
+          <div className="amt-row">
+            <span className="small muted">Or custom amount:</span>
+            <input className="in" style={{ width: 120 }} placeholder="Other" inputMode="numeric" value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, ""))} />
+            <Chip tone="teal">≈ {daysFunded} care-days</Chip>
+          </div>
           <label className="fld">Your name<input className="in" value={name} onChange={(e) => setName(e.target.value)} placeholder="Anonymous" /></label>
           <label className="fld">Email (for the simulated receipt)<input className="in" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" type="email" /></label>
           <label className="fld">Test card number<input className="in" value={card} onChange={(e) => setCard(e.target.value)} /></label>
           <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden value={hp} onChange={(e) => setHp(e.target.value)} placeholder="website" name="website" />
-          <div className="receipt small"><div><span>Donation</span><b>{rm(value)}</b></div><div><span>Processing fee (3% + RM 1.00)</span><b>− {rm(fee)}</b></div><div><span>Net to shelter</span><b>{rm(value - fee)}</b></div></div>
+          <div className="receipt small"><div><span>Care gift</span><b>{rm(value)}</b></div><div><span>Processing fee (3% + RM 1.00)</span><b>− {rm(fee)}</b></div><div className="tot"><span>Net to shelter ({daysFunded} care-days)</span><b>{rm(value - fee)}</b></div></div>
           <div className="row"><button className="btn" disabled={busy} onClick={submit}>{busy ? "Running bot filter & paying…" : "Pay " + rm(value) + " (test)"}</button><span className="tiny muted">Stripe TEST MODE · card 4242… never leaves your browser</span></div>
         </>
       ) : (
         <>
-          <h3>Thanks{name ? ", " + name : ""}!</h3>
+          <h3>Thanks{name ? ", " + name : ""}! You funded ~{daysFunded} care-days.</h3>
           <TrustLine t={t} />
           <p className="small muted">This was a simulated Stripe test-mode payment. No money moved, no card data was sent anywhere. A donation is recorded in the local demo ledger with its processing fee.</p>
           <div className="row"><button className="btn" onClick={onClose}>Done</button></div>
@@ -166,40 +193,56 @@ function DonateModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () => 
   );
 }
 
-function ShareModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () => void; onDone: () => void }) {
+function ShareModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () => void; onDone: (ok: boolean) => void }) {
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
+  const [theme, setTheme] = useState<CardTheme>("editorial");
+  const [note, setNote] = useState("");
   const [t, setT] = useState<TrustResult | null>(null);
   const [busy, setBusy] = useState(false);
-  const { tracker, check } = useTrust();
+  const { check } = useTrust();
   const tips = pet.score.flags ? photoTips(pet.score.flags, pet.score.appeal ?? 60).map((x) => x.title) : [];
+
   useEffect(() => {
     (async () => {
       let photo: HTMLImageElement | null = null;
       try { if (pet.photo) photo = await loadImage(pet.photo); } catch { /* no photo */ }
-      const c = renderCard({ name: pet.name, species: pet.species, score: pet.score.appeal, longStay: pet.score.longStayProb, goal: pet.goalRm, raised: pet.raisedRm, tips, url: location.origin + location.pathname + "#/pet/" + pet.id, photo, premium: pet.premium }, { w: 1080, h: 1350 });
+      const c = renderCard({ name: pet.name, species: pet.species, score: pet.score.appeal, longStay: pet.score.longStayProb, goal: pet.goalRm, raised: pet.raisedRm, tips, url: location.origin + location.pathname + "#/pet/" + pet.id, photo, premium: pet.premium, theme, note }, { w: 1080, h: 1350 });
       setCanvas(c);
     })();
-  }, [pet.id, pet.premium, pet.raisedRm]);
+  }, [pet.id, pet.premium, pet.raisedRm, theme, note]);
+
   const share = async () => {
     if (busy) return; setBusy(true);
-    await new Promise((r) => setTimeout(r, 400));
+    await new Promise((r) => setTimeout(r, 350));
     const trust = await check(pet.id); setT(trust);
     addVerifiedAction(pet.id, pet.name, trust.verified, "Verified share of the share card");
-    setBusy(false); onDone();
+    setBusy(false); onDone(trust.verified);
   };
   const copy = async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + "#/pet/" + pet.id); setCopied(true); } catch { /* ignore */ } };
   const [copied, setCopied] = useState(false);
   return (
     <Modal open onClose={onClose} wide>
-      <h2>Verify & share {pet.name}</h2>
-      <p className="muted small">Every <b>verified</b> share earns a RM 0.50 sponsor match (cap RM 150 per pet). The bot filter reads your session behaviour on this device: dwell time, mouse entropy, click rhythm, honeypot, automation fingerprint and rate limits. Nothing is sent to a server.</p>
+      <h2>Portrait Studio & verified share · {pet.name}</h2>
+      <p className="muted small">Pick a collectible card theme, add a dedication, and share. Every <b>verified</b> share earns a RM 0.50 sponsor match (cap RM 150 per pet).</p>
       <div className="share-grid">
         <div className="share-canvas">{canvas ? <SharePreview c={canvas} /> : <div className="loading">Rendering card…</div>}</div>
         <div>
-          <div className="row"><button className="btn" onClick={share} disabled={busy}>{busy ? "Checking…" : "Verify & share"}</button><button className="btn ghost" onClick={() => canvas && downloadCanvas(canvas, "pawcircle-" + pet.name.toLowerCase() + ".png")}>Download PNG</button></div>
+          <div className="small"><b>Card theme</b></div>
+          <div className="themes">
+            {CARD_THEMES.map((th) => (
+              <button key={th.id} type="button" className={"theme-pill" + (theme === th.id ? " on" : "")} onClick={() => setTheme(th.id)}>
+                <span className="swatch" style={{ background: th.swatch }} />{th.label}
+              </button>
+            ))}
+          </div>
+          <label className="fld">Dedication note (optional)<input className="in" value={note} onChange={(e) => setNote(e.target.value)} placeholder={"Rooting for you, " + pet.name + "!"} maxLength={48} /></label>
+          <div className="row" style={{ marginTop: 14 }}>
+            <button className="btn" onClick={share} disabled={busy}>{busy ? "Checking…" : "Verify & share (+RM 0.50)"}</button>
+            <button className="btn ghost" onClick={() => canvas && downloadCanvas(canvas, "pawcircle-" + pet.name.toLowerCase() + "-" + theme + ".png")}>Download PNG</button>
+          </div>
           <button className="btn ghost sm" style={{ marginTop: 10 }} onClick={copy}>{copied ? "Link copied" : "Copy pet link"}</button>
           <TrustLine t={t} />
-          {!pet.premium && <p className="tiny muted">Premium portrait (RM 15) removes the watermark and adds your pet's best photos. 10% goes to PetFinder.my.</p>}
+          {!pet.premium && <p className="tiny muted">Premium portrait (RM 15) removes the demo watermark and adds the Collector Edition badge. 10% goes to PetFinder.my.</p>}
           {pet.shares > 0 && <p className="small muted">{pet.verifiedShares} verified of {pet.shares} shares.</p>}
         </div>
       </div>
@@ -222,10 +265,10 @@ function PremiumModal({ pet, onClose, onDone }: { pet: StoredPet; onClose: () =>
   };
   return (
     <Modal open onClose={onClose}>
-      <h2>Premium portrait · RM 15</h2>
-      <p className="small muted">Watermark-free share card for {pet.name} at full resolution. 10% of the fee (RM 1.50) is donated to PetFinder.my as a simulated platform donation. Test mode.</p>
-      {!done ? <div className="row"><button className="btn" onClick={submit} disabled={busy}>{busy ? "Processing…" : "Unlock for RM 15 (test)"}</button></div>
-        : <><TrustLine t={t} /><p>Unlocked. Your share card is now watermark-free.</p><div className="row"><button className="btn" onClick={onClose}>Done</button></div></>}
+      <h2>Collector Portrait Studio · RM 15</h2>
+      <p className="small muted">Unlock watermark-free, full-resolution 1080×1350 collectible cards across all 4 themes with your custom dedication for {pet.name}. 10% of the fee (RM 1.50) goes to PetFinder.my (simulated). Test mode.</p>
+      {!done ? <div className="row"><button className="btn berry" onClick={submit} disabled={busy}>{busy ? "Processing…" : "Unlock Collector Portrait · RM 15 (test)"}</button></div>
+        : <><TrustLine t={t} /><p>Unlocked! Open <b>Verify & share</b> to download your watermark-free Collector Edition card in any theme.</p><div className="row"><button className="btn" onClick={onClose}>Done</button></div></>}
     </Modal>
   );
 }

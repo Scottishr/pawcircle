@@ -15,7 +15,7 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
   return (
     <>
-      <div className="demobar"><div className="wrap">Demo · every payment, pet, sponsor and amount is simulated (Stripe test mode). All models run in your browser. <Link to="/method">How it works →</Link></div></div>
+      <div className="demobar"><div className="wrap"><span className="live-dot" /><span>Demo · every payment, pet, sponsor and amount is simulated (Stripe test mode). All models run in your browser at $0 inference.</span> <Link to="/method">How it works →</Link></div></div>
       <Nav />
       <main>
         <Routes>
