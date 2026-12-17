@@ -1,6 +1,6 @@
 # YouTube upload kit (PetFinder.my - AI Fur Good)
 
-Use the file **`pawcircle_pitch.mp4`** (1:45, 1080p, narrated). Upload as **Public** or **Unlisted** (Public is recommended; the Kaggle rules only need a YouTube link in the Media Gallery).
+Use the file **`pawcircle_pitch.mp4`** (0:00, 1080p, narrated). Upload as **Public** or **Unlisted** (Public is recommended; the Kaggle rules only need a YouTube link in the Media Gallery).
 
 ## Title
 
@@ -39,4 +39,4 @@ petfinder, animal welfare, fundraising, on-device ML, LightGBM, EfficientNet, ON
 
 ## After upload
 
-Copy the video URL and replace `https://youtu.be/7wC3rHmQFjU` in `WRITEUP.md` (also update the duration if it differs). Then attach the URL in the Kaggle Writeup's Media Gallery.
+Copy the video URL and replace `https://youtu.be/0hdQ_04FuBs` in `WRITEUP.md` (also update the duration if it differs). Then attach the URL in the Kaggle Writeup's Media Gallery.

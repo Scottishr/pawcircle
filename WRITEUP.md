@@ -4,7 +4,7 @@
 
 Live demo: `https://scottishr.github.io/pawcircle/` (every payment, pet, sponsor and amount is simulated; models run in the browser).
 Code (MIT): `https://github.com/Scottishr/pawcircle` · End-to-end notebook: Project Files (`pawcircle-engine.ipynb`).
-Demo video (1:45): https://youtu.be/7wC3rHmQFjU
+Demo video: https://youtu.be/0hdQ_04FuBs
 
 ## The problem
 
