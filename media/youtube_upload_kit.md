@@ -39,4 +39,4 @@ petfinder, animal welfare, fundraising, on-device ML, LightGBM, EfficientNet, ON
 
 ## After upload
 
-Copy the video URL and replace `[YouTube video: <link>]` in `WRITEUP.md` (also update the duration if it differs). Then attach the URL in the Kaggle Writeup's Media Gallery.
+Copy the video URL and replace `https://youtu.be/7wC3rHmQFjU` in `WRITEUP.md` (also update the duration if it differs). Then attach the URL in the Kaggle Writeup's Media Gallery.

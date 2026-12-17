@@ -9,7 +9,7 @@ Source: https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview and .
 | Requirement | Where we stand |
 | --- | --- |
 | One Kaggle Writeup, up to 1,500 words | `WRITEUP.md`, 1,471 words by `wc -w` (~1,440 after stripping markdown) |
-| Media Gallery: cover image, product screenshots, YouTube walkthrough <= 3 min | `media/cover.jpg`, `media/gallery/*.jpg`, `media/pawcircle_pitch.mp4` (1:45, narrated) |
+| Media Gallery: cover image, product screenshots, YouTube walkthrough <= 3 min | `media/cover.jpg`, `media/gallery/*.jpg`, `media/pawcircle_pitch.mp4` (https://youtu.be/7wC3rHmQFjU (1:45, narrated)) |
 | Public Kaggle Notebook under Project Files, runs end to end | `scarttish/pawcircle-petfinder-my-ai-fur-good-engine` is public (`isPrivate: False`), status COMPLETE, GPU run |
 | Public Project Link: live system kept online through judging + public GitHub repo | https://scottishr.github.io/pawcircle/ and https://github.com/Scottishr/pawcircle |
 | Writeup explains who pays, how money reaches PetFinder.my/shelters/rescuers, which payment/sponsor hooks are simulated, how the model was validated, monthly hosting + inference cost per 1,000 active users vs funds raised | Covered in WRITEUP.md (sections Three loops / Data science / Unit economics) |
@@ -34,7 +34,7 @@ Source: https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview and .
 
 ## Steps
 
-1. **Upload the video to YouTube** (Public or Unlisted). Use the title and description in `media/youtube_upload_kit.md` (it includes the "simulated demo" disclosure). Copy the URL and replace `[YouTube video: <link>]` in `WRITEUP.md`.
+1. **Upload the video to YouTube** (Public or Unlisted). Use the title and description in `media/youtube_upload_kit.md` (it includes the "simulated demo" disclosure). Copy the URL and replace `https://youtu.be/7wC3rHmQFjU` in `WRITEUP.md`.
 2. **Kaggle Writeup**: open the competition -> *Writeups* -> *Create a Writeup*. Title: *PawCircle: sponsor the wait, verify the love*. Paste `WRITEUP.md`. Confirm the word counter is <= 1,500.
 3. **Project Files**: *Add* -> *Notebook* -> select `scarttish/pawcircle-petfinder-my-ai-fur-good-engine`. (It is already public.)
 4. **Media Gallery**: upload `media/cover.jpg`, the six `media/gallery/*.jpg` screenshots and paste the YouTube link.
