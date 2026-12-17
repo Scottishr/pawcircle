@@ -65,7 +65,7 @@ a { color: var(--teal); text-decoration: none; transition: color 160ms ease-out;
 a:hover { color: var(--accent); }
 img { display: block; max-width: 100%; }
 
-.wrap { width: min(1200px, 100% - 48px); margin: 0 auto; }
+.wrap { width: min(1240px, 100% - 48px); margin: 0 auto; }
 .muted { color: var(--muted); }
 .small { font-size: 0.9rem; }
 .tiny { font-size: 0.76rem; color: var(--muted); }
@@ -81,12 +81,82 @@ img { display: block; max-width: 100%; }
 .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
 .sec { margin-top: 96px; }
 
+/* Signature silky initial Boot Loading Screen */
+@keyframes bootLogoIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.88); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes bootSweep {
+  0% { transform: scaleX(0); }
+  65% { transform: scaleX(0.82); }
+  100% { transform: scaleX(1); }
+}
+.boot-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: grid;
+  place-items: center;
+  transition: opacity 360ms var(--ease-out), transform 380ms var(--ease-out), filter 360ms var(--ease-out);
+  will-change: opacity, transform;
+}
+.boot-splash.exit {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0) scale(1.02);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.boot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  animation: bootLogoIn 420ms var(--ease-snap) both;
+}
+.boot-logo {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(229, 77, 46, 0.22));
+}
+.boot-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.boot-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.boot-track {
+  width: 148px;
+  height: 3px;
+  background: var(--surface);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.boot-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #f59e0b, var(--teal));
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: bootSweep 620ms var(--ease-out) forwards;
+}
+
 /* Page-to-page route transition (blur-bridge + vertical lift, 280ms GPU) */
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.992);
-    filter: blur(4px);
+    transform: translate3d(0, 14px, 0) scale(0.992);
+    filter: blur(5px);
   }
   to {
     opacity: 1;
@@ -95,7 +165,7 @@ img { display: block; max-width: 100%; }
   }
 }
 .page-stage {
-  animation: pageEnter 280ms var(--ease-out) both;
+  animation: pageEnter 320ms var(--ease-snap) both;
   will-change: transform, opacity;
 }
 
@@ -111,7 +181,7 @@ img { display: block; max-width: 100%; }
   left: 0;
   right: 0;
   height: 2.5px;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), #f59e0b, var(--teal));
   transform-origin: left center;
   z-index: 100;
   pointer-events: none;
@@ -176,62 +246,100 @@ img { display: block; max-width: 100%; }
 .demobar a { color: #ffffff; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
 .demobar a:hover { color: #ff8b73; }
 
-/* Navigation with GPU-sliding active pill */
+/* Navigation with textured emblem and bespoke individual pill buttons */
 .nav {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
   border-bottom: 1px solid var(--line);
 }
-.nav-in { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.nav-in { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 18px; }
 .brand {
   font-weight: 800;
-  font-size: 1.18rem;
-  letter-spacing: -0.03em;
+  font-size: 1.22rem;
+  letter-spacing: -0.035em;
   color: var(--ink);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  flex-shrink: 0;
   transition: transform 180ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .brand:hover { transform: scale(1.02); color: var(--ink); }
 }
-.brand-mark { flex-shrink: 0; }
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 8px rgba(29, 29, 31, 0.12));
+}
+.brand-logo.sm { width: 28px; height: 28px; }
+.brand-word { line-height: 1; }
 
 .links {
   position: relative;
   display: flex;
-  gap: 2px;
+  gap: 8px;
   align-items: center;
+  flex-wrap: nowrap;
 }
-.nav-pill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  border-radius: 999px;
-  background: var(--surface);
-  transition: transform 240ms var(--ease-out), width 240ms var(--ease-out), opacity 180ms ease-out;
-  pointer-events: none;
-  z-index: 0;
-}
-.links a {
+.nav-btn {
   position: relative;
-  z-index: 1;
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.88rem;
-  padding: 8px 14px;
+  font-size: 0.83rem;
+  letter-spacing: -0.01em;
+  padding: 8px 13px;
   border-radius: 999px;
-  transition: color 160ms ease-out;
+  background: var(--surface);
+  border: 1px solid rgba(29, 29, 31, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(0, 0, 0, 0.03);
+  white-space: nowrap;
+  transition: transform 180ms var(--ease-out), background-color 180ms ease-out, color 160ms ease-out, box-shadow 200ms ease-out, border-color 180ms ease-out;
 }
-.links a:hover, .links a.on { color: var(--ink); }
+.nav-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: color 160ms ease-out, transform 180ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-btn:hover {
+    background: #ffffff;
+    color: var(--ink);
+    border-color: rgba(29, 29, 31, 0.14);
+    transform: translate3d(0, -1.5px, 0);
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.14);
+  }
+  .nav-btn:hover .nav-ic { color: var(--accent); transform: scale(1.08); }
+}
+.nav-btn:active { transform: scale(0.96); }
+.nav-btn.on {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 0 6px 18px -6px rgba(29, 29, 31, 0.35);
+}
+.nav-btn.on .nav-ic { color: #ff8b73; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-btn.on:hover {
+    background: #2c2c2e;
+    color: #ffffff;
+    border-color: #2c2c2e;
+  }
+  .nav-btn.on:hover .nav-ic { color: #ff8b73; }
+}
 .burger { display: none; background: var(--surface); border: none; border-radius: 10px; font-size: 1.15rem; padding: 6px 12px; cursor: pointer; color: var(--ink); }
 
 /* Tactile Animated Buttons — GPU-only properties, directional arrow glide, crisp press */

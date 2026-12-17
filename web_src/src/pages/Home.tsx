@@ -99,7 +99,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="tiny" style={{ marginTop: 12 }}>Photos: Oxford-IIIT Pet (CC BY-SA 4.0). Profiles, sponsors and payments shown are simulated. Built by Scarttish.</div>
+        <div className="tiny" style={{ marginTop: 14 }}>Showcase portraits, profiles, sponsors and payments shown are simulated. Models trained on PetFinder.my Kaggle datasets. Built by Scarttish.</div>
       </section>
 
       <section className="strip">

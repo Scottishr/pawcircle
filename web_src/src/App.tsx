@@ -10,6 +10,35 @@ import Trust from "./pages/Trust";
 import Economics from "./pages/Economics";
 import Method from "./pages/Method";
 
+function BootSplash() {
+  const [phase, setPhase] = useState<"show" | "exit" | "done">(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return "done";
+    }
+    return "show";
+  });
+
+  useEffect(() => {
+    if (phase === "done") return;
+    const t1 = window.setTimeout(() => setPhase("exit"), 640);
+    const t2 = window.setTimeout(() => setPhase("done"), 1040);
+    return () => { window.clearTimeout(t1); window.clearTimeout(t2); };
+  }, []);
+
+  if (phase === "done") return null;
+
+  return (
+    <div className={"boot-splash" + (phase === "exit" ? " exit" : "")} aria-hidden="true">
+      <div className="boot-card">
+        <img src="./brand/pawcircle_logo.png" alt="" className="boot-logo" />
+        <div className="boot-title">PawCircle</div>
+        <div className="boot-sub">On-device rescue intelligence · Built by Scarttish</div>
+        <div className="boot-track"><div className="boot-fill" /></div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const loc = useLocation();
   const [navKey, setNavKey] = useState(0);
@@ -21,6 +50,7 @@ export default function App() {
 
   return (
     <>
+      <BootSplash />
       <div key={"bar-" + navKey} className="route-bar" aria-hidden="true" />
       <div className="demobar">
         <div className="wrap">

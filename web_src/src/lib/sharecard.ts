@@ -58,10 +58,10 @@ export function renderCard(d: CardData, size: { w: number; h: number } = { w: 10
 
   // Top 1px rule & Swiss masthead
   ctx.fillStyle = pal.accent;
-  ctx.fillRect(56, 52, 22, 22);
+  ctx.beginPath(); ctx.arc(67, 63, 11, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = pal.ink;
-  ctx.font = "900 44px Archivo, Helvetica, sans-serif";
-  ctx.fillText("PAWCIRCLE", 92, 78);
+  ctx.font = "800 42px 'Plus Jakarta Sans', Helvetica, sans-serif";
+  ctx.fillText("PawCircle", 92, 78);
 
   ctx.fillStyle = pal.sub;
   ctx.font = "600 20px 'IBM Plex Mono', monospace";
@@ -78,11 +78,11 @@ export function renderCard(d: CardData, size: { w: number; h: number } = { w: 10
   ctx.fillStyle = pal.rule;
   ctx.fillRect(56, 136, size.w - 112, 2);
 
-  // Sharp rectangular photo frame — zero rounded corners
+  // Soft rounded editorial photo frame
   const py = 160, ph = 620;
   ctx.save();
   ctx.beginPath();
-  ctx.rect(56, py, size.w - 112, ph);
+  ctx.roundRect(56, py, size.w - 112, ph, 28);
   ctx.clip();
   if (d.photo) {
     const s = Math.max((size.w - 112) / d.photo.width, ph / d.photo.height);
@@ -94,9 +94,7 @@ export function renderCard(d: CardData, size: { w: number; h: number } = { w: 10
   }
   ctx.restore();
 
-  ctx.strokeStyle = pal.rule;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(56, py, size.w - 112, ph);
+  // Subtle borderless frame
 
   if (!d.premium) {
     ctx.fillStyle = "rgba(17,17,17,0.82)";
@@ -108,8 +106,8 @@ export function renderCard(d: CardData, size: { w: number; h: number } = { w: 10
 
   // Pet name + dedication
   ctx.fillStyle = pal.ink;
-  ctx.font = "900 72px Archivo, Helvetica, sans-serif";
-  ctx.fillText(d.name.toUpperCase(), 56, 864);
+  ctx.font = "800 68px 'Plus Jakarta Sans', Helvetica, sans-serif";
+  ctx.fillText(d.name, 56, 864);
   ctx.fillStyle = pal.sub;
   ctx.font = "500 24px 'IBM Plex Mono', monospace";
   ctx.fillText((d.note ? "“" + d.note.slice(0, 46) + "”" : d.species.toUpperCase() + " · RESCUE CARE DOSSIER"), 56, 904);

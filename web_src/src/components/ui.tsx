@@ -1,62 +1,59 @@
 import { Link, useLocation } from "react-router-dom";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+
+function NavIcon({ name }: { name: string }) {
+  const p = { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  switch (name) {
+    case "home":
+      return <svg {...p}><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>;
+    case "pets":
+      return <svg {...p}><circle cx="12" cy="15" r="4" /><circle cx="7" cy="9.5" r="1.6" /><circle cx="12" cy="7.5" r="1.6" /><circle cx="17" cy="9.5" r="1.6" /></svg>;
+    case "studio":
+      return <svg {...p}><path d="M12 3l2.4 5.2L20 10.5l-5.6 2.3L12 18l-2.4-5.2L4 10.5l5.6-2.3L12 3z" /></svg>;
+    case "sponsors":
+      return <svg {...p}><path d="M12 21s-7-4.4-9-8.8C1.5 8.8 4 5.5 7.4 5.5c2 0 3.5 1.1 4.6 2.6 1.1-1.5 2.6-2.6 4.6-2.6 3.4 0 5.9 3.3 4.4 6.7-2 4.4-9 8.8-9 8.8z" /></svg>;
+    case "trust":
+      return <svg {...p}><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>;
+    case "economics":
+      return <svg {...p}><path d="M4 19h16" /><path d="M7 15v-4" /><path d="M12 15V7" /><path d="M17 15v-6" /></svg>;
+    default:
+      return <svg {...p}><path d="M4 6h16" /><path d="M4 12h10" /><path d="M4 18h14" /></svg>;
+  }
+}
 
 export const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/pets", label: "Pets" },
-  { to: "/studio", label: "Rescue studio" },
-  { to: "/sponsors", label: "Sponsors" },
-  { to: "/trust", label: "Trust" },
-  { to: "/economics", label: "Economics" },
-  { to: "/method", label: "Method" },
+  { to: "/", label: "Home", icon: "home" },
+  { to: "/pets", label: "Pets", icon: "pets" },
+  { to: "/studio", label: "Rescue studio", icon: "studio" },
+  { to: "/sponsors", label: "Sponsors", icon: "sponsors" },
+  { to: "/trust", label: "Trust", icon: "trust" },
+  { to: "/economics", label: "Economics", icon: "economics" },
+  { to: "/method", label: "Method", icon: "method" },
 ];
 
 export function Nav() {
   const loc = useLocation();
   const [open, setOpen] = useState(false);
-  const navRef = useRef<HTMLElement | null>(null);
-  const [pill, setPill] = useState<{ x: number; w: number; show: boolean }>({ x: 0, w: 0, show: false });
 
   useEffect(() => setOpen(false), [loc.pathname]);
-
-  useLayoutEffect(() => {
-    const update = () => {
-      const root = navRef.current;
-      if (!root) return;
-      const active = root.querySelector("a.on") as HTMLElement | null;
-      if (!active) { setPill((p) => ({ ...p, show: false })); return; }
-      setPill({ x: active.offsetLeft, w: active.offsetWidth, show: true });
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [loc.pathname]);
 
   return (
     <header className="nav">
       <div className="wrap nav-in">
         <Link to="/" className="brand">
-          <svg className="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <circle cx="12" cy="14" r="5.5" fill="currentColor" />
-            <circle cx="6.2" cy="8.2" r="2.3" fill="var(--accent)" />
-            <circle cx="12" cy="5.5" r="2.3" fill="var(--accent)" />
-            <circle cx="17.8" cy="8.2" r="2.3" fill="var(--accent)" />
-          </svg>
-          <span>PawCircle</span>
+          <img src="./brand/pawcircle_logo.png" alt="PawCircle emblem" className="brand-logo" />
+          <span className="brand-word">PawCircle</span>
         </Link>
-        <nav ref={navRef} className={"links" + (open ? " open" : "")}>
-          <span
-            className="nav-pill"
-            aria-hidden="true"
-            style={{
-              opacity: pill.show ? 1 : 0,
-              width: pill.w,
-              transform: `translate3d(${pill.x}px, 0, 0)`,
-            }}
-          />
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className={loc.pathname === n.to || (n.to !== "/" && loc.pathname.startsWith(n.to)) ? "on" : ""}>{n.label}</Link>
-          ))}
+        <nav className={"links" + (open ? " open" : "")} aria-label="Main navigation">
+          {NAV.map((n) => {
+            const active = loc.pathname === n.to || (n.to !== "/" && loc.pathname.startsWith(n.to));
+            return (
+              <Link key={n.to} to={n.to} className={"nav-btn" + (active ? " on" : "")}>
+                <span className="nav-ic"><NavIcon name={n.icon} /></span>
+                <span>{n.label}</span>
+              </Link>
+            );
+          })}
         </nav>
         <button className="burger" aria-label="menu" onClick={() => setOpen(!open)}>☰</button>
       </div>
@@ -70,13 +67,8 @@ export function Footer() {
       <div className="wrap foot-in">
         <div>
           <div className="brand" style={{ marginBottom: 10 }}>
-            <svg className="brand-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <circle cx="12" cy="14" r="5.5" fill="currentColor" />
-              <circle cx="6.2" cy="8.2" r="2.3" fill="var(--accent)" />
-              <circle cx="12" cy="5.5" r="2.3" fill="var(--accent)" />
-              <circle cx="17.8" cy="8.2" r="2.3" fill="var(--accent)" />
-            </svg>
-            <span>PawCircle</span>
+            <img src="./brand/pawcircle_logo.png" alt="PawCircle emblem" className="brand-logo sm" />
+            <span className="brand-word">PawCircle</span>
           </div>
           <p className="muted small">An entry for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my - AI Fur Good</a> research hackathon. Built by Scarttish.</p>
         </div>
@@ -86,7 +78,7 @@ export function Footer() {
         </div>
         <div className="foot-col">
           <b>Data & licences</b>
-          <p className="muted small">Trained on PetFinder.my Adoption Prediction & Pawpularity starter data (competition use only). Demo photos: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/" target="_blank" rel="noreferrer">Oxford-IIIT Pet</a>, Parkhi et al. 2012, CC BY-SA 4.0. Code MIT.</p>
+          <p className="muted small">Trained on PetFinder.my Adoption Prediction & Pawpularity starter data (competition use only). Showcase portraits are custom editorial demo visuals. Code MIT.</p>
         </div>
       </div>
     </footer>
