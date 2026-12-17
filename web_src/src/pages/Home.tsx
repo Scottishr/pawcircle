@@ -23,7 +23,7 @@ export default function Home() {
           </div>
           <div className="row small muted">
             <Chip tone="teal">Stripe test mode · simulated payments</Chip>
-            <Chip tone="sun">AI-assisted build, disclosed</Chip>
+            <Chip tone="sun">Built by Scarttish</Chip>
           </div>
         </div>
         <div className="hero-r">

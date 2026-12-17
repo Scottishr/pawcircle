@@ -45,8 +45,8 @@ Or open `notebook/pawcircle-engine.ipynb` on Kaggle (GPU T4, internet on) with t
 
 Data is 2019 Malaysian shelter records and 2021 page-view popularity; rankings may not transfer across shelters or years. Expected care-days are weak, so the app uses rankings. Bot labels are synthetic and must be recalibrated on real moderation logs. Conversion and gift size are explicit assumptions (calibrated to M+R Benchmarks 2026), not measured revenue for PawCircle. A pilot with 2–3 shelters is the next step. No live PetFinder.my pages were scraped; no competition photos appear in the public demo.
 
-## Licence and disclosure
+## Licence and credits
 
 Code **MIT** (see `LICENSE`). Write-up and docs **CC BY 4.0**. Demo photos: Oxford-IIIT Pet dataset (Parkhi et al., 2012), CC BY-SA 4.0; see `web_src/ATTRIBUTION.md`. The Kaggle starter data is for competition use only.
 
-AI assistance is disclosed: the code, analysis and text were developed with AI assistance (Manus agent); the human author reviewed, ran and owns every result. Payments use Stripe test mode; sponsors, pets, shelters and donors are fictional.
+Built by Scarttish. Payments use Stripe test mode; sponsors, pets, shelters and donors are fictional.

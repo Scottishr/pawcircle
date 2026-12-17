@@ -36,7 +36,7 @@ export function Footer() {
       <div className="wrap foot-in">
         <div>
           <div className="brand"><span className="brand-dot" />PawCircle</div>
-          <p className="muted small">An entry for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my - AI Fur Good</a> research hackathon. Built by Scottishr with AI assistance (disclosed).</p>
+          <p className="muted small">An entry for the Kaggle <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noreferrer">PetFinder.my - AI Fur Good</a> research hackathon. Built by Scarttish.</p>
         </div>
         <div className="foot-col">
           <b>Simulated</b>

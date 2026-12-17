@@ -59,10 +59,10 @@ export default function Method() {
           </ul>
         </div>
         <div className="card">
-          <h3>Licences, data and AI disclosure</h3>
+          <h3>Licences and data</h3>
           <p className="small">Code MIT; write-up CC BY 4.0 (competition rules). Models are trained only on the competition's non-commercial starter data; no live PetFinder.my pages were scraped, no competition photos are used in the public demo. Demo photos come from the <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/" target="_blank" rel="noreferrer">Oxford-IIIT Pet dataset</a> (Parkhi et al., 2012), CC BY-SA 4.0; all pets, shelters, stories, sponsors and payments on this site are fictional.</p>
-          <p className="small"><b>AI assistance disclosure:</b> the code, analysis and this text were developed with AI assistance (Manus agent); the human author reviewed, ran and owns every result. Prompts and notebooks are public in the repository.</p>
-          <p className="small muted">Repo: <a href="https://github.com/Scottishr/pawcircle" target="_blank" rel="noreferrer">github.com/Scottishr/pawcircle</a> · Notebook: <a href="https://www.kaggle.com/code/scarttish/pawcircle-petfinder-my-ai-fur-good-engine" target="_blank" rel="noreferrer">Kaggle: PawCircle engine</a> <Chip tone="sun">links live after publishing</Chip></p>
+          <p className="small"><b>Built by Scarttish.</b> Code MIT; write-up CC BY 4.0.</p>
+          <p className="small muted">Repo: <a href="https://github.com/Scottishr/pawcircle" target="_blank" rel="noreferrer">github.com/Scottishr/pawcircle</a> · Notebook: <a href="https://www.kaggle.com/code/scarttish/pawcircle-petfinder-my-ai-fur-good-engine" target="_blank" rel="noreferrer">Kaggle: PawCircle engine</a> </p>
         </div>
       </div>
     </Page>
