@@ -1,6 +1,51 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
+function BoneSvg({ size = 18 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 28 16" width={size} height={Math.round((size * 16) / 28)} fill="none" aria-hidden="true">
+      <path
+        d="M5.5 1.5a3.5 3.5 0 0 0-3.5 3.5c0 1.2.6 2.2 1.5 2.8-.9.6-1.5 1.6-1.5 2.8a3.5 3.5 0 0 0 6.5 1.8h11a3.5 3.5 0 1 0 5-4.6 3.5 3.5 0 1 0-5-4.6h-11A3.5 3.5 0 0 0 5.5 1.5z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function YarnSvg({ size = 20 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" fill="#F59E0B" />
+      <path d="M4.5 9.5c4.5-1.6 10.5-1.6 15 0" stroke="#FFFBEB" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M5 14.5c4.5 1.6 10.5 1.6 14 0" stroke="#FFFBEB" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M9 3.5c-1.5 5-1.5 12 0 17" stroke="#FEF3C7" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M15 3.5c1.5 5 1.5 12 0 17" stroke="#FEF3C7" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M19.5 17.5c1.6.9 2.4 2.2 2.4 3.4" stroke="#E54D2E" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function FeatherSvg({ size = 20 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" aria-hidden="true">
+      <path d="M19.5 4.5C15 4.5 9.5 8 7.5 14.5l2 2C16 14.5 19.5 9 19.5 4.5z" fill="#0F766E" />
+      <path d="M19.5 4.5L5 19" stroke="#CCFBF1" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M13 8.5l2.5 2.5M10 11.5l2.5 2.5" stroke="#5EEAD4" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function PawSparkSvg() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <circle cx="12" cy="14.5" r="4.5" fill="#E54D2E" />
+      <circle cx="7" cy="9" r="2" fill="#F59E0B" />
+      <circle cx="12" cy="7" r="2" fill="#F59E0B" />
+      <circle cx="17" cy="9" r="2" fill="#F59E0B" />
+    </svg>
+  );
+}
+
 /** Sculptural Dog-Bone CTA Button — wags & tracks mouse playfully on hover */
 export function BoneButton({
   to,
@@ -32,13 +77,11 @@ export function BoneButton({
     <>
       <span className="bone-knobs left" aria-hidden="true" />
       <span className="bone-core">
-        <svg className="bone-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-          <path d="M18.6 7.4a2.6 2.6 0 0 0-3.5 1.1l-.4.7H9.3l-.4-.7a2.6 2.6 0 1 0-3.7 3.5 2.6 2.6 0 1 0 3.7 3.5l.4-.7h5.4l.4.7a2.6 2.6 0 1 0 3.7-3.5 2.6 2.6 0 0 0-.2-4.6z" />
-        </svg>
+        <span className="bone-ic"><BoneSvg size={18} /></span>
         <span>{children}</span>
       </span>
       <span className="bone-knobs right" aria-hidden="true" />
-      {pop > 0 && <span key={pop} className="toy-burst" aria-hidden="true">🐾</span>}
+      {pop > 0 && <span key={pop} className="toy-burst" aria-hidden="true"><PawSparkSvg /></span>}
     </>
   );
 
@@ -48,27 +91,13 @@ export function BoneButton({
 
   if (to) {
     return (
-      <Link
-        to={to}
-        className={"btn-bone " + className}
-        style={style}
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
-        onClick={onPress}
-      >
+      <Link to={to} className={"btn-bone " + className} style={style} onMouseMove={onMove} onMouseLeave={onLeave} onClick={onPress}>
         {inner}
       </Link>
     );
   }
   return (
-    <button
-      type="button"
-      className={"btn-bone " + className}
-      style={style}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      onClick={onPress}
-    >
+    <button type="button" className={"btn-bone " + className} style={style} onMouseMove={onMove} onMouseLeave={onLeave} onClick={onPress}>
       {inner}
     </button>
   );
@@ -105,10 +134,7 @@ export function CatToyButton({
         aria-hidden="true"
         style={{ transform: `translate3d(${yarn.x}px, ${yarn.y}px, 0) rotate(${yarn.spin}deg)` }}
       >
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-          <circle cx="12" cy="12" r="9.5" fill="#F59E0B" />
-          <path d="M4.5 9.5c4.5-1.5 10.5-1.5 15 0M5 14.5c4.5 1.5 10.5 1.5 14 0M9 3.5c-1.5 5-1.5 12 0 17M15 3.5c1.5 5 1.5 12 0 17" stroke="#FFFBEB" strokeWidth="1.4" strokeLinecap="round" opacity="0.85" />
-        </svg>
+        <YarnSvg size={19} />
       </span>
       <span>{children}</span>
     </>
@@ -128,7 +154,7 @@ export function CatToyButton({
   );
 }
 
-/** Interactive Mini Pet-Toy Playground Bar — swipe/bat toys with your mouse! */
+/** Interactive Pet-Toy Playground Bar — 100% custom vector SVGs, zero emojis */
 export function PetPlayBar() {
   const [ballX, setBallX] = useState(0);
   const [ballSpin, setBallSpin] = useState(0);
@@ -140,24 +166,24 @@ export function PetPlayBar() {
   const batYarn = (e: React.MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width - 0.5;
-    const nextX = Math.max(-28, Math.min(28, -nx * 54));
+    const nextX = Math.max(-24, Math.min(24, -nx * 48));
     setBallX(nextX);
     setBallSpin((s) => s + (nx >= 0 ? -42 : 42));
     setBats((b) => b + 1);
-    setMood("🧶 Purr! The yarn ball rolled!");
+    setMood("Purr — yarn ball rolling");
   };
 
   const wagBone = () => {
     setBoneWag((w) => (w === 1 ? -1 : 1));
     setBats((b) => b + 1);
-    setMood("🦴 Tail wag! Ready for a treat!");
+    setMood("Tail wag — ready for a treat");
   };
 
   const swayFeather = (e: React.MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width - 0.5;
     setFeather({ x: nx * 16, rot: nx * 28 });
-    setMood("🪶 Pounce! Feather wand swooshed!");
+    setMood("Pounce — feather wand swooshed");
   };
 
   return (
@@ -168,47 +194,23 @@ export function PetPlayBar() {
         {bats > 0 && <b className="play-count">{bats} plays</b>}
       </div>
       <div className="play-toys">
-        <div
-          className="toy-pad"
-          onMouseEnter={wagBone}
-          onClick={wagBone}
-          title="Tap or hover the squeaky bone"
-        >
-          <span
-            className="toy-glyph"
-            style={{ transform: `rotate(${boneWag * 18}deg) scale(${boneWag ? 1.12 : 1})` }}
-          >
-            🦴
+        <div className="toy-pad toy-coral" onMouseEnter={wagBone} onClick={wagBone}>
+          <span className="toy-svg" style={{ color: "#E54D2E", transform: `rotate(${boneWag * 18}deg) scale(${boneWag ? 1.15 : 1})` }}>
+            <BoneSvg size={22} />
           </span>
           <span className="toy-name">Squeaky bone</span>
         </div>
 
-        <div
-          className="toy-pad"
-          onMouseMove={batYarn}
-          onMouseLeave={() => setBallX(0)}
-          title="Swipe your mouse to bat the yarn ball"
-        >
-          <span
-            className="toy-glyph"
-            style={{ transform: `translate3d(${ballX}px, 0, 0) rotate(${ballSpin}deg)` }}
-          >
-            🧶
+        <div className="toy-pad toy-amber" onMouseMove={batYarn} onMouseLeave={() => setBallX(0)}>
+          <span className="toy-svg" style={{ transform: `translate3d(${ballX}px, 0, 0) rotate(${ballSpin}deg)` }}>
+            <YarnSvg size={20} />
           </span>
           <span className="toy-name">Bat yarn</span>
         </div>
 
-        <div
-          className="toy-pad"
-          onMouseMove={swayFeather}
-          onMouseLeave={() => setFeather({ x: 0, rot: 0 })}
-          title="Wave your mouse to play with the feather wand"
-        >
-          <span
-            className="toy-glyph"
-            style={{ transform: `translate3d(${feather.x}px, -2px, 0) rotate(${feather.rot}deg)` }}
-          >
-            🪶
+        <div className="toy-pad toy-teal" onMouseMove={swayFeather} onMouseLeave={() => setFeather({ x: 0, rot: 0 })}>
+          <span className="toy-svg" style={{ transform: `translate3d(${feather.x}px, -2px, 0) rotate(${feather.rot}deg)` }}>
+            <FeatherSvg size={20} />
           </span>
           <span className="toy-name">Feather wand</span>
         </div>
