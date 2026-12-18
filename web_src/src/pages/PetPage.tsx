@@ -72,7 +72,7 @@ export default function PetPage() {
           <div className="card scorecard">
             <div className={"tier " + tier.tone}>{tier.label}</div>
             <div className="gauges">
-              <Gauge value={s.longStayProb} tone={s.longStayProb >= 0.6 ? "coral" : s.longStayProb >= 0.45 ? "sun" : "teal"} sub="risk" label="Long stay ≥ 3 months" />
+              <Gauge value={s.longStayProb} tone={s.longStayProb >= 0.6 ? "coral" : s.longStayProb >= 0.45 ? "sun" : "teal"} sub="risk" label="Long stay (31+ days or unadopted at day 100)" />
               <Gauge value={s.p100} tone="sun" sub="risk" label="No adoption after 100 days" />
               <Gauge value={s.appeal == null ? null : s.appeal / 100} tone="teal" sub="score" label="Photo appeal" />
             </div>

@@ -104,7 +104,7 @@ export default function Studio() {
             <div className="result">
               <div className="row-between"><Chip tone={tier!.tone === "high" ? "coral" : tier!.tone === "mid" ? "sun" : "teal"}>{tier!.label}</Chip>{score.appeal != null && <Chip tone="teal">PawScore {Math.round(score.appeal)}</Chip>}</div>
               <div className="gauges">
-                <Gauge value={score.longStayProb} tone={score.longStayProb >= 0.6 ? "coral" : score.longStayProb >= 0.45 ? "sun" : "teal"} sub="risk" label="Long stay ≥ 3 months" />
+                <Gauge value={score.longStayProb} tone={score.longStayProb >= 0.6 ? "coral" : score.longStayProb >= 0.45 ? "sun" : "teal"} sub="risk" label="Long stay (31+ days or unadopted at day 100)" />
                 <Gauge value={score.p100} tone="sun" sub="risk" label="No adoption after 100 days" />
               </div>
               <div className="kv"><span>Estimated wait</span><b>{Math.round(score.expWaitDays)} days</b></div>
