@@ -96,7 +96,7 @@ export default function Method() {
           <h3>Limits we are honest about</h3>
           <ul className="rules">
             <li><b>Domain shift</b><span>2019 Malaysian shelter data and 2021 popularity scores may shift across newer shelters and seasons.</span></li>
-            <li><b>Expected days are noisy</b><span>MAE is ~45 days vs ~46 for prevalence; the app relies on risk ranking (AUC ~0.70), not exact day predictions.</span></li>
+            <li><b>Expected days are noisy</b><span>MAE is ~45 days vs 49.84 days for the prevalence baseline; the app relies on risk ranking (AUC ~0.70), not exact day predictions.</span></li>
             <li><b>Bot data is synthetic</b><span>AUC 0.967 is an upper bound; recalibrate on real moderation logs before production deployment.</span></li>
             <li><b>Economics is a simulation</b><span>Conversion and gift assumptions are not yet observed for PawCircle; a 2–3 shelter pilot is the next step.</span></li>
             <li><b>Demo privacy</b><span>No accounts, no server, and no tracking; the demo ledger stays in your browser's localStorage.</span></li>

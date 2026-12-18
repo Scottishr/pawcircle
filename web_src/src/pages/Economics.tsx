@@ -68,7 +68,7 @@ export default function Economics() {
   const [botBlock, setBotBlock] = useState(0);
   const [hosting, setHosting] = useState(220);
   const [admin, setAdmin] = useState(200);
-  const [revPerVisitor, setRevPerVisitor] = useState(0.02);
+  const [revPerVisitor, setRevPerVisitor] = useState(0.016);
 
   const calc = useMemo(() => {
     const donors = (visitors * conv) / 100;
@@ -80,8 +80,7 @@ export default function Economics() {
     const revenue = visitors * revPerVisitor;
     const opex = hosting + admin;
     const pnl = revenue - opex;
-    const beVisitors = revPerVisitor > 0 ? Math.ceil(opex / revPerVisitor) : 0;
-    return { donors, gross, fee, netGifts, matches, net, revenue, opex, pnl, beVisitors, costShare: net > 0 ? opex / net : 0 };
+    return { donors, gross, fee, netGifts, matches, net, revenue, opex, pnl, costShare: net > 0 ? opex / net : 0 };
   }, [visitors, conv, gift, share, botBlock, hosting, admin, revPerVisitor]);
 
   const bars = [
@@ -110,7 +109,7 @@ export default function Economics() {
         <div className="stat kpi-ink">
           <div className="stat-v">{Math.round(calc.costShare * 100)}%</div>
           <div className="stat-l">operating cost as share of funds raised</div>
-          <div className="stat-h">{rm(calc.opex)} cost vs {rm(calc.net)} raised at {visitors.toLocaleString()} visitors; break-even ≈ {calc.beVisitors.toLocaleString()} visitors/month</div>
+          <div className="stat-h">{rm(calc.opex)} cost vs {rm(calc.net)} raised at {visitors.toLocaleString()} visitors; visitor break-even is not estimated</div>
         </div>
       </div>
 
@@ -141,7 +140,7 @@ export default function Economics() {
 
       <div className="cols2 sec-tight">
         <div className="card">
-          <h3>Break-even calculator</h3>
+          <h3>Monthly scenario calculator</h3>
           <div className="f2">
             <label className="fld">Visitors<input className="in" type="number" min={0} value={visitors} onChange={(ev) => setVisitors(Math.max(0, Number(ev.target.value) || 0))} /></label>
             <label className="fld">Visit-to-gift conversion (%)<input className="in" type="number" step="0.1" min={0} value={conv} onChange={(ev) => setConv(Math.max(0, Number(ev.target.value) || 0))} /></label>
@@ -163,7 +162,7 @@ export default function Economics() {
           <div className="kv"><span>Monthly operating cost (hosting + admin)</span><b>− {rm(calc.opex)}</b></div>
           <div className="kv"><span>Monthly platform P&amp;L</span><b className={calc.pnl < 0 ? "neg" : ""}>{calc.pnl < 0 ? "− " : ""}{rm(Math.abs(calc.pnl))}</b></div>
           <p className="small muted">
-            Break-even needs platform revenue of {rm(calc.opex)} a month. At RM {revPerVisitor.toFixed(3)} per visitor (default: 1% buy a RM 15 portrait at a 10% take plus a 20% sponsor take), that is about <b>{calc.beVisitors.toLocaleString()}</b> visitors a month. A 50% portrait take lowers it to about 5,000. The demo itself costs nothing beyond the public GitHub Pages site, whose terms do not allow running an online business.
+            At the default RM {revPerVisitor.toFixed(3)} platform revenue per visitor, the scenario estimates RM {(revPerVisitor * 1000).toFixed(0)} per 1,000 visitors. This revenue assumption is unvalidated; we do not estimate a visitor break-even point. Platform revenue and beneficiary funds are shown separately. The demo uses GitHub Pages and simulated payments; it is not a production payment service.
           </p>
         </div>
 

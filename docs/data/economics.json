@@ -38,11 +38,10 @@
  "unit_economics": {
   "net_mean_rm_per_1000_users": 1410.514191101452,
   "net_mean_usd_per_1000_users": 315.55127317705865,
-  "cost_usd_per_1000_users": 0.0,
-  "cost_to_raised_ratio": 0.0,
-  "api_alternative_usd_per_1000_users": 2.0,
-  "break_even_donations_api_option": 0.3576,
-  "hosting_rm_per_month_1k_visitors_base": 220,
+  "net_p50_rm_per_1000_users": 1278.351019130987,
+  "net_p50_usd_per_1000_users": 285.9845680382521,
+  "inference_cost_usd_per_1000_users": 0.0,
+  "hosting_rm_per_month_1k_visitors_base": 220.0,
   "hosting_rm_low_base_high_1k": [
    90,
    220,
@@ -58,27 +57,50 @@
    500,
    1500
   ],
-  "admin_rm_per_month": 200,
+  "admin_rm_per_month": 200.0,
+  "calibrated_funds_raised_rm_per_1000_visitors": 397.0,
+  "opex_cost_share_at_1k": 1.057934508816121,
+  "opex_cost_share_scenario_at_10k": 0.12594458438287154,
+  "opex_cost_share_scenario_at_50k": 0.03526448362720403,
+  "operating_cost_rm_per_month_scenario_at_10k": 500.0,
+  "operating_cost_rm_per_month_scenario_at_50k": 700.0,
+  "calibrated_net_gifts_per_1000_visitors_rm25_gift": 372.0,
+  "calibrated_sponsor_match_per_1000_visitors": 25.0,
+  "break_even_status": "Not estimated; platform revenue and costs at scale are unvalidated",
+  "api_alternative_usd_per_1000_vision_calls": 2.0
+ },
+ "cost_assumptions": {
+  "hosting_rm_per_month_1k_visitors_base": 220.0,
+  "hosting_rm_low_base_high_1k": [
+   90,
+   220,
+   600
+  ],
+  "hosting_rm_low_base_high_10k": [
+   120,
+   300,
+   850
+  ],
+  "hosting_rm_low_base_high_50k": [
+   180,
+   500,
+   1500
+  ],
+  "admin_rm_per_month": 200.0,
   "stripe_fee_pct": 0.03,
   "stripe_fee_fixed_rm": 1.0,
   "connect_fee_rm_per_active_account": 6.0,
   "connect_fee_pct": 0.0025,
   "connect_fee_fixed_per_payout_rm": 1.5,
-  "platform_revenue_rm_per_visitor_10pct_portrait_take": 0.02,
-  "break_even_visitors_per_month_10pct_take": 21000,
-  "break_even_visitors_per_month_50pct_take": 5250,
   "calibrated_conversion": 0.016,
-  "calibrated_net_gifts_per_1000_visitors_rm25_gift": 372,
-  "opex_cost_share_at_1k": 1.1,
-  "net_p50_rm_per_1000_users": 1278.351019130987,
-  "net_p50_usd_per_1000_users": 286.0,
-  "cost_note": "cost_usd_per_1000_users and cost_to_raised_ratio below are obsolete (0 = hosting and inference only)"
- },
- "cost_assumptions": {
-  "hosting_usd_per_month_static": 0.0,
-  "inference_usd_per_1000_users": 0.0,
-  "cdn_usd_per_1000_users": 0.0,
-  "api_alternative_usd_per_1000_images": 2.0
+  "calibrated_gift_rm": 25.0,
+  "break_even_status": "Not estimated; platform revenue and costs at scale are unvalidated",
+  "scenario_exclusions": [
+   "Connect account and payout fees",
+   "tax",
+   "staffing",
+   "legal"
+  ]
  },
  "budget_backtest": {
   "budget_rm": 50000.0,

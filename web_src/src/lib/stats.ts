@@ -5,10 +5,10 @@ export interface Stats {
   urgency: any | null; appeal: any | null; bot: any | null; econ: any | null; loading: boolean;
 }
 const FALLBACK = {
-  urgency: { results: { deployable: { auc_long_stay: 0.6979 } } },
-  appeal: { results: { cnn_efficientnet_b0: 17.6, cnn_oof_spearman: 0.62 } },
-  bot: { auc_gbm: 0.96, operating_point: { human_verify_rate: 0.95, bot_block_rate: 0.8 } },
-  econ: { base: { net_p50: 700, net_p10: 300, net_p90: 1500 }, unit_economics: { cost_usd_per_1000_users: 0, net_mean_usd_per_1000_users: 200 } },
+  urgency: { results: { deployable: { auc_long_stay: 0.698 } } },
+  appeal: { results: { cnn_efficientnet_b0: 19.26, cnn_oof_spearman: 0.331 } },
+  bot: { auc_gbm: 0.967 },
+  econ: { unit_economics: { calibrated_funds_raised_rm_per_1000_visitors: 397, break_even_status: "Not estimated; platform revenue and costs at scale are unvalidated" } },
 };
 export function useStats(): Stats {
   const [s, setS] = useState<Stats>({ urgency: null, appeal: null, bot: null, econ: null, loading: true });
