@@ -1,6 +1,6 @@
 # PawCircle: sponsor the wait, verify the love
 
-**A working digital-fundraising system for Malaysian animal rescuers, built on the competition's starter data and a documented synthetic generator: three small models and a static web app that costs $0 per 1,000 active users per month.**
+**A working digital-fundraising system for Malaysian animal rescuers, built on the competition's starter data and a documented synthetic generator: three small models and a static web app with no per-call inference fee and a realistic hosting budget.**
 
 Live demo: `https://scottishr.github.io/pawcircle/` (every payment, pet, sponsor and amount is simulated; models run in the browser).
 Code (MIT): `https://github.com/Scottishr/pawcircle` · End-to-end notebook: Project Files (`pawcircle-engine.ipynb`).
@@ -44,7 +44,7 @@ Ranking is useful and calibrated on a noisy target; absolute care-days are weak,
 
 **Simulated in the demo:** Stripe test-mode checkout, the sponsor matching pool, rescuer payouts and the localStorage ledger. Production adds Stripe Connect payouts, webhooks and consent; card fees (3% + RM 1.00) come out of the gift, and Connect payouts (≈0.25% + RM 1.50 each) are paid when money moves, not by the platform.
 
-**Monthly hosting + inference cost per 1,000 active users: $0.** GitHub Pages for a public repo (fair-use limits: 1 GB site, 100 GB/month; ~47 MB per cold visit ≈ 47 GB/month for 1,000 new visitors), on-device models, no API. The only donation-scaled cost is the payment processor. A hosted-vision-API version would cost **~$2 per 1,000 photo calls** (≈ RM 8.9); one RM 25 donation covers 1,000 calls, so it breaks even below one donation per 1,000 visitors.
+**Estimated monthly operating cost:** RM 220 hosting at 1,000 visitors, RM 300 at 10,000, and RM 500 at 50,000, plus a RM 200 admin allowance. These are planning estimates, excluding payment fees, tax and legal costs; browser inference has no per-call fee. Under the calibrated 1.6% conversion and RM 25 gift scenario, funds raised are RM 397 per 1,000 visitors. Assuming linear scaling, monthly operating costs are about 106% of funds at 1,000 visitors, 13% at 10,000 (RM 500 / RM 3,970) and 4% at 50,000 (RM 700 / RM 19,850). These are scenarios, not observed outcomes.
 
 **What 1,000 visitors raise.** Monte Carlo (20,000 draws) over visit-to-gift conversion (0.8–1.6% conservative, 1.2–3.5% base, 2–5% optimistic, times a 1.2–2.5× intent multiplier for pet pages; calibrated to M+R Benchmarks 2026: 1.6% of nonprofit website visitors donate), log-normal gift size (median RM 10–60), share rate 2–18%, match RM 0.50, cap RM 150, Stripe fee 3% + RM 1.00.
 
@@ -54,7 +54,7 @@ Ranking is useful and calibrated on a noisy target; absolute care-days are weak,
 | Base | 660 | **1,278** | 2,362 | **1,411** (≈ $316) |
 | Optimistic | 2,368 | 4,038 | 6,606 | 4,298 |
 
-**Cost-to-funds ratio:** $0 monthly cost per 1,000 active users vs ~$316 net raised in the base case. A 2–3 shelter pilot is the next step to replace these assumptions with measured conversion and gift size. The Economics page has a live break-even calculator so judges can change every input.
+The notebook base case estimates RM 1,411 net funds per 1,000 visitors, but assumes 4.2% conversion, 2.6 times the calibrated benchmark. A 2–3 shelter pilot is the next step to measure conversion and gift size. The Economics page has a live calculator so judges can change the assumptions.
 
 ## UX and functionality (working, tested in a browser)
 
