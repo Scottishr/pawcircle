@@ -12,11 +12,11 @@ export default function Method() {
 
   const rows: [string, any, number][] = [
     ["Urgency — long-stay AUC (rescuer-grouped 5-fold)", dep.auc_long_stay_ge3m ?? dep.auc_long_stay, 0.698],
-    ["Urgency — no-adoption-after-100-days AUC", dep.auc_no_adoption_after_100d ?? dep.auc_100d, 0.762],
+    ["Urgency — no-adoption-after-100-days AUC", dep.auc_no_adoption_after_100d ?? dep.auc_100d, 0.759],
     ["Urgency — long-stay Brier score", dep.brier_long_stay, 0.220],
-    ["Urgency — long-stay ECE (calibration)", dep.ece_long_stay, 0.018],
-    ["Urgency — quadratic weighted kappa (5-class)", dep.qwk_argmax ?? dep.qwk, 0.338],
-    ["Urgency — ablation with Google Vision features", all.auc_long_stay_ge3m ?? all.auc_long_stay, 0.707],
+    ["Urgency — long-stay ECE (calibration)", dep.ece_long_stay, 0.017],
+    ["Urgency — quadratic weighted kappa (5-class)", dep.qwk_argmax ?? dep.qwk, 0.340],
+    ["Urgency — full-feature ablation (non-deployable)", all.auc_long_stay_ge3m ?? all.auc_long_stay, 0.707],
     ["Appeal — PawScore RMSE (EfficientNet-B0, 5-fold OOF)", ap.cnn_efficientnet_b0, 19.264],
     ["Appeal — Pearson correlation with Pawpularity", ap.cnn_oof_pearson, 0.383],
     ["Appeal — Spearman correlation with Pawpularity", ap.cnn_oof_spearman, 0.331],
@@ -44,7 +44,7 @@ export default function Method() {
             <div><dt>Target</dt><dd>5-class AdoptionSpeed from 14,993 labelled 2019 profiles; outputs P(long stay: class 3+4, i.e. 31+ days or unadopted at day 100), P(unadopted at 100 days), and expected care-days.</dd></div>
             <div><dt>Validation</dt><dd>StratifiedGroupKFold(5) grouped by RescuerID so no rescuer appears in both train and validation, matching the zero-overlap test split.</dd></div>
             <div><dt>Features</dt><dd>71 browser-reproducible features: listing fields, description lexicon, and 19 canvas image statistics (Google Vision used only in an ablation).</dd></div>
-            <div><dt>Model</dt><dd>LightGBM exported to ~660 KB of JSON trees; max |Δ| vs Python on 300 sampled rows is 0.002.</dd></div>
+            <div><dt>Model</dt><dd>LightGBM exported to 610.6 KB of JSON trees; maximum probability difference from Python in the saved parity check is 0.0006.</dd></div>
           </dl>
         </div>
 
@@ -96,7 +96,7 @@ export default function Method() {
           <h3>Limits we are honest about</h3>
           <ul className="rules">
             <li><b>Domain shift</b><span>2019 Malaysian shelter data and 2021 popularity scores may shift across newer shelters and seasons.</span></li>
-            <li><b>Expected days are noisy</b><span>MAE is ~45 days vs 49.84 days for the prevalence baseline; the app relies on risk ranking (AUC ~0.70), not exact day predictions.</span></li>
+            <li><b>Expected days are noisy</b><span>MAE is 45.32 days vs 49.84 days for the prevalence baseline; the app relies on risk ranking (AUC ~0.70), not exact day predictions.</span></li>
             <li><b>Bot data is synthetic</b><span>AUC 0.967 is an upper bound; recalibrate on real moderation logs before production deployment.</span></li>
             <li><b>Economics is a simulation</b><span>Conversion and gift assumptions are not yet observed for PawCircle; a 2–3 shelter pilot is the next step.</span></li>
             <li><b>Demo privacy</b><span>No accounts, no server, and no tracking; the demo ledger stays in your browser's localStorage.</span></li>

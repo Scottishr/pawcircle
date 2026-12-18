@@ -19,25 +19,25 @@
   "net_p50": 1278.351019130987,
   "net_p90": 2362.1552162681364,
   "gross_mean": 1472.388408480878,
-  "net_mean": 1410.514191101452,
+  "net_mean": 1410.5150404764518,
   "donations_mean": 42.28025,
-  "shares_mean": 65.10645
+  "shares_mean": 65.1087
  },
  "optimistic": {
-  "gross_p10": 2462.643450852722,
-  "gross_p50": 4213.111032802233,
-  "gross_p90": 6876.100987564586,
-  "net_p10": 2367.5865389000187,
-  "net_p50": 4038.2121212530415,
-  "net_p90": 6606.407258045718,
-  "gross_mean": 4474.285359916127,
-  "net_mean": 4297.628816993643,
-  "donations_mean": 87.675,
-  "shares_mean": 119.85965
+  "gross_p10": 2462.0816185602716,
+  "gross_p50": 4213.63808652627,
+  "gross_p90": 6878.984325975349,
+  "net_p10": 2366.384368514111,
+  "net_p50": 4038.600785751648,
+  "net_p90": 6609.346778536692,
+  "gross_mean": 4474.1250276896935,
+  "net_mean": 4297.479083484003,
+  "donations_mean": 87.6694,
+  "shares_mean": 119.86015
  },
  "unit_economics": {
-  "net_mean_rm_per_1000_users": 1410.514191101452,
-  "net_mean_usd_per_1000_users": 315.55127317705865,
+  "net_mean_rm_per_1000_users": 1410.5150404764518,
+  "net_mean_usd_per_1000_users": 315.5514631938371,
   "net_p50_rm_per_1000_users": 1278.351019130987,
   "net_p50_usd_per_1000_users": 285.9845680382521,
   "inference_cost_usd_per_1000_users": 0.0,
@@ -107,8 +107,8 @@
   "daily_cost_rm": 6.0,
   "model": {
    "pets_funded": 64,
-   "care_days": 8315.0,
-   "long_stay_share_funded": 0.921875
+   "care_days": 8274.0,
+   "long_stay_share_funded": 0.90625
   },
   "random": {
    "pets_funded": 138,
@@ -116,23 +116,41 @@
    "long_stay_share_funded": 0.5217391304347826
   },
   "heuristic": {
-   "pets_funded": 98,
-   "care_days": 8194.5,
-   "long_stay_share_funded": 0.673469387755102
+   "pets_funded": 99,
+   "care_days": 8273.5,
+   "long_stay_share_funded": 0.6666666666666666
   }
  },
  "ranking_backtest": {
   "urgency_model": {
-   "precision_long_stay_top10pct": 0.8152101400933957,
-   "care_days_per_pet_top10pct": 108.75983989326217
+   "precision_long_stay_top10pct": 0.8112074716477652,
+   "care_days_per_pet_top10pct": 108.70280186791194
   },
   "heuristic_few_photos_older": {
-   "precision_long_stay_top10pct": 0.5870580386924616,
-   "care_days_per_pet_top10pct": 77.42795196797866
+   "precision_long_stay_top10pct": 0.5857238158772515,
+   "care_days_per_pet_top10pct": 77.33855903935957
   },
   "random": {
    "precision_long_stay_top10pct": 0.4816544362908606,
    "care_days_per_pet_top10pct": 60.458305537024685
+  }
+ },
+ "appeal_oof": {
+  "rmse": 19.26381587947902,
+  "spearman": 0.3313131888173931,
+  "flag_score_gap": {
+   "Focus": -1.2374839782714844,
+   "Eyes": -0.328460693359375,
+   "Face": 0.5602951049804688,
+   "Near": 0.059696197509765625,
+   "Action": -0.2843055725097656,
+   "Accessory": 1.0883102416992188,
+   "Group": 1.0105323791503906,
+   "Collage": 0.1642303466796875,
+   "Human": 0.22027587890625,
+   "Occlusion": 0.10797500610351562,
+   "Info": -0.4066162109375,
+   "Blur": -1.8945159912109375
   }
  },
  "sensitivity_gross_rm_per_1000_users": {

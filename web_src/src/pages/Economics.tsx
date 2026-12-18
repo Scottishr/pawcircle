@@ -13,9 +13,9 @@ const SCEN_FB: Record<string, { g10: number; g50: number; g90: number; n10: numb
 const BB_FB = {
   budget_rm: 50000,
   daily_cost_rm: 6,
-  model:     { care_days: 8315, pets_funded: 64,  long_stay_share_funded: 0.9219 },
-  heuristic: { care_days: 8195, pets_funded: 98,  long_stay_share_funded: 0.6735 },
-  random:    { care_days: 8301, pets_funded: 138, long_stay_share_funded: 0.5217 },
+  model:     { care_days: 8274, pets_funded: 64,  long_stay_share_funded: 0.90625 },
+  heuristic: { care_days: 8273.5, pets_funded: 99, long_stay_share_funded: 0.66667 },
+  random:    { care_days: 8300.5, pets_funded: 138, long_stay_share_funded: 0.52174 },
 };
 
 export default function Economics() {
@@ -59,7 +59,7 @@ export default function Economics() {
       long_stay_share_funded: pick(e, "budget_backtest.random.long_stay_share_funded", BB_FB.random.long_stay_share_funded),
     },
   };
-  const precTop10 = pick(e, "ranking_backtest.urgency_model.precision_long_stay_top10pct", 0.815);
+  const precTop10 = pick(e, "ranking_backtest.urgency_model.precision_long_stay_top10pct", 0.8112);
 
   const [visitors, setVisitors] = useState(1000);
   const [conv, setConv] = useState(1.6);

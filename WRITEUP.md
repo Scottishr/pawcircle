@@ -18,23 +18,23 @@ Malaysian shelters and individual rescuers carry the cost of feeding, treating a
 
 ## Data science
 
-**Urgency (long-stay risk).** Target: 5-class `AdoptionSpeed` on 14,993 labelled 2019 profiles. Validation uses `StratifiedGroupKFold(5)` **grouped by RescuerID**, because one rescuer posts many pets and a random split leaks. Features (71) are deployable at inference: listing fields, description statistics, an urgency lexicon and 19 image statistics from a 128 px canvas, all reproducible in the browser. Google Vision labels (ablation only) add ~0.011 AUC (0.709 vs 0.698) but need a paid API, so we left them out. LightGBM (multiclass) is exported as JSON trees (644 KB) and read by a 40-line TypeScript function; max |Δ| vs Python is 0.002 on 300 sampled rows.
+**Urgency (long-stay risk).** A 5-class `AdoptionSpeed` model trained on 14,993 labelled 2019 profiles uses `StratifiedGroupKFold(5)` grouped by RescuerID to prevent leakage. Its 71 browser-deployable features cover listing data, description/urgency text, and 19 image statistics. Google Vision metadata raises AUC from 0.698 to 0.708 but needs an API, so we excluded it. The 610.6 KB LightGBM JSON model has a TypeScript interpreter; saved Python parity max error is 0.0006.
 
 | Urgency, rescuer-grouped 5-fold | Value |
 | --- | --- |
 | AUC, long stay (classes 3+4) | **0.698** |
-| AUC, no adoption after 100 days | **0.762** |
-| Brier / ECE (long stay) | 0.220 / 0.018 |
-| Quadratic weighted kappa (5-class) | 0.338 |
-| MAE of expected care days | 45.29 (prevalence baseline 49.84) |
+| AUC, no adoption after 100 days | **0.759** |
+| Brier / ECE (long stay) | 0.220 / 0.017 |
+| Quadratic weighted kappa (5-class) | 0.340 |
+| MAE of expected care days | 45.32 (prevalence baseline 49.84) |
 
-The winning private QWK is 0.453, so 0.338 is useful but mid-field. Classes 3+4 are 31 days or more, not "3+ months". Ranking is the strong result; absolute care-days are weak, so the app shows uncertainty.
+The best private QWK is 0.453; our 0.340 is mid-field. Classes 3+4 mean 31+ days, not "3+ months". Ranking is stronger than exact care-day prediction, so the app shows uncertainty.
 
 **Appeal (PawScore and photo coach).** An EfficientNet-B0 fine-tuned on 9,912 Pawpularity photos (5 folds, 224 px). One head regresses score/100, a second predicts 12 composition flags for the coach. The target is normalised profile page views, a measure of engagement, not adoption, and no study links it to adoption speed. OOF RMSE is **19.26** (Pearson 0.383) against 20.59 for the mean baseline; the winners reach 16.82. Composition-flag AUCs reach 0.948 (Human) and 0.923 (Occlusion). We deploy the fp32 ONNX (15.3 MB) in onnxruntime-web WASM; int8 (4.6 MB) ran 4x slower on CPU. With the 28 MB WASM runtime a cold visit moves about 47 MB, and ~140 ms per photo was measured on desktop Chromium only.
 
 **Bot filter.** LightGBM on 22 behavioural signals, trained on a synthetic generator (60% humans, 40% bots, 3% label noise), 5-fold CV. AUC 0.967 is an upper bound from synthetic data; the UI threshold is 0.5, not the 0.0216 operating point behind the 95% and 99.7% figures. The Trust page runs it live.
 
-**Sponsor-budget backtest.** RM 50,000 of sponsor money at RM 6 per pet per day (a basic-care rate; SPCA Selangor quotes RM 250 a month for a cat) funds 64 pets for 130 days each (4.3 months): 8,315 care-days, 92% of them in classes 3+4, versus 52% for random order and 67% for a photo-count/age heuristic. This measures ranking value on out-of-fold predictions, not causal impact.
+**Sponsor-budget backtest.** RM 50,000 at RM 6/day funds 64 pets for 8,274 care-days; 90.6% are long-stay. The photo/age heuristic funds 99 pets with 66.7% long-stay, while random order funds 138 with 52.2%. These are out-of-fold ranking results, not causal impact.
 
 ## Unit economics
 
@@ -56,4 +56,4 @@ Open risks: domain shift from 2019 shelter data and 2021 page-view popularity; w
 
 The sponsor-match with bot filter is a gap in the public notebooks, which stop at risk scores and heuristics. PawCircle turns the model into a business: a donor loop, a sponsor loop and a rescuer loop, each with a number attached. A 2–3 shelter pilot is the next step to replace our assumptions with measured conversion and gift size.
 
-Code MIT, write-up CC BY 4.0, per the competition rules. **AI assistance is disclosed:** code, analysis and text were developed with AI assistance; the human author reviewed, ran and owns every result, and prompts and notebooks are public.
+Code is MIT and the write-up CC BY 4.0. **AI assistance is disclosed:** the human author reviewed and owns the AI-assisted work. Kaggle says the attached private notebook becomes public after the deadline.

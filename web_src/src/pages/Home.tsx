@@ -227,7 +227,7 @@ export default function Home() {
 
           <div className="hero-proof anim-in anim-d1">
             <div className="proof-card">
-              <b>92%</b>
+              <b>91%</b>
               <span>of backtest-funded pets are long-stay (31+ days)</span>
             </div>
             <div className="proof-card">
