@@ -1,34 +1,33 @@
-# PetFinder.my — AI Fur Good: submission verification
+# PetFinder.my — submission verification
 
-Last checked: **18 December 2026**. This file records verified status, not a claim that every requirement is already closed.
+Last checked: **18 December 2026**. This checklist records verified status; it does not promise a judging result or uninterrupted hosting.
 
 ## Official requirements and status
 
 | Requirement | Current evidence / status |
 |---|---|
-| One published Kaggle Writeup, up to 1,500 words | Published writeup is updated; current source is [`WRITEUP.md`](WRITEUP.md). Recheck Kaggle's counter after any edit. |
-| Media Gallery: cover, product screenshots, YouTube walkthrough ≤3 minutes | Cover, screenshots and replacement video are included in the submission. The linked video is public. It still contains an outdated ~21,000-visitors/month break-even line; the writeup explicitly withdraws that line. Do not treat the video's break-even claim as current. |
-| Public Kaggle Notebook, reproducible and runs end to end | **Pending final verification.** V4 completed successfully; v5 is a private full run in progress. Kaggle requires a public notebook and states that an attached private notebook becomes public after the deadline. Confirm v5 succeeds and is attached to Project Files. Do not change its privacy before the deadline without Scott's clear authorization. |
-| Live working project link, kept online through judging, plus public repository | Pages currently responds successfully and its app/model assets are reachable. The repo is public. GitHub Pages has no guaranteed uptime through judging; keep the repo public and Pages enabled, and recheck availability through the anticipated judging period. |
-| Who pays, money flow, simulated hooks, validation, hosting/inference costs vs funds | Explained in [`WRITEUP.md`](WRITEUP.md). Donations, sponsor pool and payouts are simulated; the live demo does not collect real money. The live Economics page no longer estimates visitor break-even. |
-| Purely digital fundraising; no live-site scraping | Demo uses digital-only flows and fictional pets/shelters/sponsors; no live PetFinder.my pages were scraped. |
-| No credentials in writeup or attached notebook | Avoid putting any API keys, passwords or private credentials in public materials. Re-scan before final submission. |
-| Open-source licensing | Repository code uses MIT; writeup states CC BY 4.0. Competition rules require a license that permits commercial use, subject to the rules' data/model exceptions. |
+| One published Kaggle Writeup, up to 1,500 words | **Submitted and verified.** Kaggle showed “Submitted!” after the v5 body update; its editor counter reported 1,414 words. Local [`WRITEUP.md`](WRITEUP.md) is 1,421 whitespace-counted words. |
+| Media Gallery: cover, product screenshots, YouTube walkthrough | Existing cover, screenshots and video remain attached. The linked video is public and was not altered. **Risk:** it still contains the withdrawn ~21,000-visitors/month break-even line; the written submission explicitly withdraws that claim. |
+| Public Kaggle Notebook, reproducible and runs end to end | **v5 completed successfully.** The attached Project Files card still shows the notebook as **Private**. Kaggle says an attached private notebook becomes public once the competition ends. Privacy was not changed. This remains a timing/disclosure risk until Kaggle automatically publishes it; do not change visibility without Scott’s clear authorization. |
+| Live working project link plus public repository | **v5 is live and verified.** Commit `e030a96` is deployed on GitHub Pages. Cache-busted page and asset checks matched the local build; the 610,601-byte urgency model and v5 metrics/economics JSON returned HTTP 200. Home shows 91%; Method shows v5 validation values; Economics shows the corrected backtest and says visitor break-even is not estimated. Deployed Rescue Studio successfully scored a fresh listing. No host can guarantee availability through judging. |
+| Who pays, money flow, simulated hooks, validation, hosting/inference costs vs funds | Covered in [`WRITEUP.md`](WRITEUP.md). Donations, sponsor pool, pets and payouts are simulated; the demo does not collect real money. “Zero” applies only to per-call on-device inference, not hosting or operating costs. Visitor break-even is not estimated. |
+| Purely digital fundraising; no live-site scraping | The public demo uses fictional pets, shelters, sponsors and digital-only flows; no live PetFinder.my pages were scraped. |
+| No credentials in public materials | Keep API keys, passwords and private credentials out of the public write-up, notebook and repository. |
+| Open-source licensing | Repository code uses MIT; the write-up states CC BY 4.0. Competition rules require a license permitting commercial use, subject to their data/model exceptions. |
 
 ## Deliverables
 
 - Kaggle Writeup source: [`WRITEUP.md`](WRITEUP.md)
-- Public project repository: https://github.com/Scottishr/pawcircle
+- Public project repository: https://github.com/Scottishr/pawcircle (v5 update: `e030a96`)
 - Live demo: https://scottishr.github.io/pawcircle/
 - Kaggle notebook: https://www.kaggle.com/code/scarttish/pawcircle-petfinder-my-ai-fur-good-engine
 - Replacement YouTube video: https://youtu.be/0hdQ_04FuBs
 - Cover, screenshots and video preparation files: `media/`
 
-## Remaining checks before calling it fully green
+## Remaining risks
 
-1. Verify v5 completes successfully, inspect its outputs, and confirm the correct notebook is attached to the Kaggle Writeup. Preserve its current private setting until explicit authorization or the competition's automatic publication at the deadline.
-2. Recheck the public demo and its ML/runtime assets periodically; it must remain reachable through judging. No host can guarantee future uptime.
-3. Confirm Kaggle still reports the writeup as published and under 1,500 words after any changes.
-4. The video still has the withdrawn visitor break-even line; the written submission clearly retracts it. If a corrected replacement video becomes practical, update the gallery and writeup link together.
+1. GitHub Pages uptime through the expected judging period is not guaranteed. Keep the repository public and Pages enabled, and periodically recheck the live demo and inference assets.
+2. The public video still includes the withdrawn ~21,000-visitors/month break-even line. The written submission retracts it; correcting this requires a replacement video and updating the gallery/link together.
+3. The attached notebook remains private until Kaggle’s automatic post-deadline publication. Preserve privacy unless Scott clearly authorizes a change; confirm the automatic publication after the deadline.
 
 Official pages: https://www.kaggle.com/competitions/petfinder-ai-fur-good and https://www.kaggle.com/competitions/petfinder-ai-fur-good/rules
