@@ -2,7 +2,7 @@
 
 Live demo: [scottishr.github.io/pawcircle](https://scottishr.github.io/pawcircle/) (every payment, pet, sponsor and amount is simulated; models run in the browser).
 Code (MIT): [github.com/Scottishr/pawcircle](https://github.com/Scottishr/pawcircle) · End-to-end notebook: [Project Files: pawcircle-engine.ipynb](https://www.kaggle.com/code/scarttish/pawcircle-petfinder-my-ai-fur-good-engine).
-Demo video: [youtu.be/0hdQ_04FuBs](https://youtu.be/0hdQ_04FuBs)
+Demo video: [youtu.be/AMErF2__FeY](https://youtu.be/AMErF2__FeY)
 
 ## The problem
 
